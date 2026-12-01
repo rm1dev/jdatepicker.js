@@ -1,11 +1,11 @@
 <!doctype html>
-<html lang="fa" dir="rtl" data-bs-theme="auto">
+<html lang="en" dir="ltr" data-bs-theme="auto">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="description" content="پیشنمایش زنده، تنظیمات و راهنمای راه‌اندازی JDatepicker.js">
+  <meta name="description" content="Live interactive playground, configuration builder, and setup guide for JDatepicker.js">
   <meta name="theme-color" content="#212529">
-  <title>JDatepicker.js — Playground & Setup Guide</title>
+  <title>JDatepicker.js — Interactive Playground &amp; Setup Guide</title>
   <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet">
   <link href="bootstrap.min.css" rel="stylesheet">
   <link href="../dist/jdatepicker.css" rel="stylesheet">
@@ -17,11 +17,15 @@
       <a href="/">
         <img src="logo.png" alt="JDatepicker.js" height="46">
       </a>
-      <nav class="demo-links" aria-label="پیوندهای پروژه" lang="en" dir="ltr">
-        <a href="#playground">Playground</a>
-        <a href="#setup-guide">Setup Guide</a>
-        <a href="https://rm1.ir">My Page</a>
-        <a class="btn btn-warning" href="https://github.com/rm1dev/JDatepicker.js">GitHub</a>
+      <nav class="demo-links" aria-label="Project navigation">
+        <a href="#playground" data-i18n="navPlayground">Playground</a>
+        <a href="#setup-guide" data-i18n="navGuide">Setup Guide</a>
+        <a href="https://rm1.ir" lang="en" dir="ltr">My Page</a>
+        <a class="btn btn-warning" href="https://github.com/rm1dev/JDatepicker.js" lang="en" dir="ltr">GitHub</a>
+        <div class="demo-lang-switch" role="group" aria-label="Page language">
+          <button type="button" class="demo-lang-btn is-active" data-page-lang="en">EN</button>
+          <button type="button" class="demo-lang-btn" data-page-lang="fa">FA</button>
+        </div>
       </nav>
     </div>
   </header>
@@ -29,112 +33,112 @@
   <main>
     <section class="demo-hero">
       <h1 class="display-5 fw-bold text-body-emphasis" lang="en" dir="ltr">JDatepicker.js</h1>
-      <p class="mb-0">انتخابگر تاریخ و بازهٔ سفر با پشتیبانی کامل از تقویم شمسی و میلادی — پیشنمایش زنده، تنظیمات و کد آمادهٔ نصب</p>
+      <p class="mb-0" data-i18n="heroSubtitle">Bilingual Jalali and Gregorian travel date range picker — live preview, option configurator, and ready-to-copy setup code</p>
     </section>
 
     <div class="demo-shell">
       <section id="playground" class="demo-playground" aria-labelledby="playgroundTitle">
-        <aside class="demo-card" aria-label="تنظیمات کامپوننت">
+        <aside class="demo-card" aria-label="Component options">
           <div class="demo-card-header">
-            <h2 class="demo-card-title" id="playgroundTitle">تنظیمات کامپوننت</h2>
-            <button type="button" class="btn btn-sm btn-outline-secondary" id="resetConfigBtn">بازنشانی</button>
+            <h2 class="demo-card-title" id="playgroundTitle" data-i18n="optionsTitle">Options</h2>
+            <button type="button" class="btn btn-sm btn-outline-secondary" id="resetConfigBtn" data-i18n="resetBtn">Reset</button>
           </div>
 
           <form id="configForm" class="demo-controls">
             <div class="demo-control-group">
               <span class="demo-control-label">
-                <span>تقویم پیش‌فرض</span>
+                <span data-i18n="optTypeLabel">Default calendar</span>
                 <code>type</code>
               </span>
-              <div class="demo-segmented" role="radiogroup" aria-label="تقویم پیش‌فرض">
-                <input type="radio" name="type" id="opt-type-fa" value="fa" checked>
-                <label for="opt-type-fa">شمسی (fa)</label>
-                <input type="radio" name="type" id="opt-type-en" value="en">
-                <label for="opt-type-en">میلادی (en)</label>
+              <div class="demo-segmented" role="radiogroup" aria-label="Default calendar">
+                <input type="radio" name="type" id="opt-type-en" value="en" checked>
+                <label for="opt-type-en" data-i18n="optTypeEn">Gregorian (en)</label>
+                <input type="radio" name="type" id="opt-type-fa" value="fa">
+                <label for="opt-type-fa" data-i18n="optTypeFa">Jalali (fa)</label>
               </div>
             </div>
 
             <div class="demo-control-group">
               <span class="demo-control-label">
-                <span>زبان رابط</span>
+                <span data-i18n="optLangLabel">UI language</span>
                 <code>language</code>
               </span>
-              <div class="demo-segmented" role="radiogroup" aria-label="زبان رابط">
-                <input type="radio" name="language" id="opt-lang-fa" value="fa" checked>
-                <label for="opt-lang-fa">فارسی (fa)</label>
-                <input type="radio" name="language" id="opt-lang-en" value="en">
-                <label for="opt-lang-en">انگلیسی (en)</label>
+              <div class="demo-segmented" role="radiogroup" aria-label="UI language">
+                <input type="radio" name="language" id="opt-lang-en" value="en" checked>
+                <label for="opt-lang-en" data-i18n="optLangEn">English (en)</label>
+                <input type="radio" name="language" id="opt-lang-fa" value="fa">
+                <label for="opt-lang-fa" data-i18n="optLangFa">Persian (fa)</label>
               </div>
             </div>
 
             <div class="demo-control-group">
               <span class="demo-control-label">
-                <span>شروع هفته</span>
+                <span data-i18n="optStartDayLabel">Week starts on</span>
                 <code>startDay</code>
               </span>
-              <div class="demo-segmented" role="radiogroup" aria-label="شروع هفته">
+              <div class="demo-segmented" role="radiogroup" aria-label="Week starts on">
                 <input type="radio" name="startDay" id="opt-start-sat" value="sat" checked>
-                <label for="opt-start-sat">شنبه</label>
+                <label for="opt-start-sat" data-i18n="optStartSat">Saturday</label>
                 <input type="radio" name="startDay" id="opt-start-sun" value="sun">
-                <label for="opt-start-sun">یکشنبه</label>
+                <label for="opt-start-sun" data-i18n="optStartSun">Sunday</label>
                 <input type="radio" name="startDay" id="opt-start-mon" value="mon">
-                <label for="opt-start-mon">دوشنبه</label>
+                <label for="opt-start-mon" data-i18n="optStartMon">Monday</label>
               </div>
             </div>
 
             <div class="demo-switch-list">
               <label class="demo-switch-item" for="opt-twoMonths">
                 <span class="demo-switch-text">
-                  <span class="demo-switch-title">نمای دو ماهه (دسکتاپ و تبلت)</span>
-                  <span class="demo-switch-sub"><code>twoMonths</code> — نمایش یک یا دو ماه کنار هم</span>
+                  <span class="demo-switch-title" data-i18n="optTwoMonthsTitle">Two-month view (desktop &amp; tablet)</span>
+                  <span class="demo-switch-sub" data-i18n-html="optTwoMonthsSub"><code>twoMonths</code> — show 1 or 2 months side by side</span>
                 </span>
                 <input class="form-check-input" type="checkbox" role="switch" id="opt-twoMonths" checked>
               </label>
 
               <label class="demo-switch-item" for="opt-range">
                 <span class="demo-switch-text">
-                  <span class="demo-switch-title">امکان انتخاب بازه (رفت و برگشت)</span>
-                  <span class="demo-switch-sub"><code>range</code> — خاموش کردن = انتخاب تک‌تاریخ</span>
+                  <span class="demo-switch-title" data-i18n="optRangeTitle">Range selection</span>
+                  <span class="demo-switch-sub" data-i18n-html="optRangeSub"><code>range</code> — turn off for single-date mode</span>
                 </span>
                 <input class="form-check-input" type="checkbox" role="switch" id="opt-range" checked>
               </label>
 
               <label class="demo-switch-item" for="opt-defaultRange">
                 <span class="demo-switch-text">
-                  <span class="demo-switch-title">درخواست پیش‌فرض تاریخ برگشت</span>
-                  <span class="demo-switch-sub"><code>defaultRange</code> — بلافاصله پس از باز شدن بازه بخواهد</span>
+                  <span class="demo-switch-title" data-i18n="optDefaultRangeTitle">Prompt return date on open</span>
+                  <span class="demo-switch-sub" data-i18n-html="optDefaultRangeSub"><code>defaultRange</code> — ask for a range immediately</span>
                 </span>
                 <input class="form-check-input" type="checkbox" role="switch" id="opt-defaultRange">
               </label>
 
               <label class="demo-switch-item" for="opt-allowCalendarSwitch">
                 <span class="demo-switch-text">
-                  <span class="demo-switch-title">امکان سوئیچ تقویم (شمسی ↔ میلادی)</span>
-                  <span class="demo-switch-sub"><code>allowCalendarSwitch</code> — نمایش دکمه تغییر تقویم در هدر</span>
+                  <span class="demo-switch-title" data-i18n="optSwitchTitle">Allow calendar toggle (Jalali ↔ Gregorian)</span>
+                  <span class="demo-switch-sub" data-i18n-html="optSwitchSub"><code>allowCalendarSwitch</code> — show switch button in header</span>
                 </span>
                 <input class="form-check-input" type="checkbox" role="switch" id="opt-allowCalendarSwitch" checked>
               </label>
 
               <label class="demo-switch-item" for="opt-absolute">
                 <span class="demo-switch-text">
-                  <span class="demo-switch-title">حالت پاپ‌آپ (Popup)</span>
-                  <span class="demo-switch-sub"><code>absolute</code> — خاموش کردن = نمایش درون‌صفحه</span>
+                  <span class="demo-switch-title" data-i18n="optAbsoluteTitle">Popup mode</span>
+                  <span class="demo-switch-sub" data-i18n-html="optAbsoluteSub"><code>absolute</code> — turn off to render inline</span>
                 </span>
                 <input class="form-check-input" type="checkbox" role="switch" id="opt-absolute" checked>
               </label>
 
               <label class="demo-switch-item" for="opt-prices">
                 <span class="demo-switch-text">
-                  <span class="demo-switch-title">نمایش قیمت زیر روزها</span>
-                  <span class="demo-switch-sub"><code>prices</code> — قیمت نمونهٔ روزانه</span>
+                  <span class="demo-switch-title" data-i18n="optPricesTitle">Show daily prices</span>
+                  <span class="demo-switch-sub" data-i18n-html="optPricesSub"><code>prices</code> — sample nightly price under days</span>
                 </span>
                 <input class="form-check-input" type="checkbox" role="switch" id="opt-prices" checked>
               </label>
 
               <label class="demo-switch-item" for="opt-minDate">
                 <span class="demo-switch-text">
-                  <span class="demo-switch-title">محدودیت از امروز به بعد</span>
-                  <span class="demo-switch-sub"><code>minDate</code> — غیرفعال کردن روزهای گذشته</span>
+                  <span class="demo-switch-title" data-i18n="optMinDateTitle">Restrict to today onward</span>
+                  <span class="demo-switch-sub" data-i18n-html="optMinDateSub"><code>minDate</code> — disable past dates</span>
                 </span>
                 <input class="form-check-input" type="checkbox" role="switch" id="opt-minDate" checked>
               </label>
@@ -145,43 +149,43 @@
         <div class="demo-preview-stack">
           <section class="demo-card" aria-labelledby="previewTitle">
             <div class="demo-card-header">
-              <h2 class="demo-card-title" id="previewTitle">پیش‌نمایش زنده</h2>
-              <button type="button" class="btn btn-sm btn-outline-primary" id="clearPreviewBtn">پاک کردن انتخاب</button>
+              <h2 class="demo-card-title" id="previewTitle" data-i18n="previewTitle">Live Preview</h2>
+              <button type="button" class="btn btn-sm btn-outline-primary" id="clearPreviewBtn" data-i18n="clearBtn">Clear selection</button>
             </div>
 
             <form class="demo-fields" id="bookingForm">
               <label for="floatingCheckin" id="checkinFieldLabel">
-                <span id="checkinText">تاریخ رفت</span>
-                <input type="text" class="form-control" name="checkin" id="floatingCheckin" placeholder="انتخاب تاریخ رفت" readonly>
+                <span id="checkinText">Check-in</span>
+                <input type="text" class="form-control" name="checkin" id="floatingCheckin" placeholder="Choose check-in date" readonly>
               </label>
               <label for="floatingCheckout" id="checkoutFieldLabel">
-                <span id="checkoutText">تاریخ برگشت</span>
-                <input type="text" class="form-control" name="checkout" id="floatingCheckout" placeholder="افزودن تاریخ برگشت" readonly>
+                <span id="checkoutText">Check-out</span>
+                <input type="text" class="form-control" name="checkout" id="floatingCheckout" placeholder="Add return date" readonly>
               </label>
             </form>
 
             <div id="example-1"></div>
 
             <div class="demo-actions">
-              <button class="btn btn-primary" type="submit" form="bookingForm">نمایش بازهٔ انتخابی</button>
+              <button class="btn btn-primary" type="submit" form="bookingForm" data-i18n="showSelectionBtn">Show selected dates</button>
               <output class="demo-result" id="bookingResult" role="status" for="floatingCheckin floatingCheckout"></output>
             </div>
 
             <div class="demo-live-state">
-              <span>خروجی زندهٔ <code>getRange()</code>:</span>
-              <code id="liveRangeJson" dir="ltr">{ start: null, end: null }</code>
+              <span data-i18n-html="liveStateLabel">Live <code>getRange()</code> output:</span>
+              <code id="liveRangeJson" dir="ltr">{ "start": null, "end": null }</code>
             </div>
           </section>
 
           <section class="demo-code-card" aria-labelledby="codeTitle">
             <div class="demo-code-toolbar">
-              <div class="demo-code-tabs" role="tablist" aria-label="فرمت کد">
+              <div class="demo-code-tabs" role="tablist" aria-label="Code format">
                 <button type="button" class="demo-code-tab is-active" id="tabJs" data-code-tab="js" role="tab" aria-selected="true">JavaScript</button>
-                <button type="button" class="demo-code-tab" id="tabHtml" data-code-tab="html" role="tab" aria-selected="false">HTML کامل</button>
+                <button type="button" class="demo-code-tab" id="tabHtml" data-code-tab="html" role="tab" aria-selected="false" data-i18n="htmlTab">Full HTML</button>
               </div>
-              <button type="button" class="demo-copy-btn" id="copyCodeBtn">کپی کد</button>
+              <button type="button" class="demo-copy-btn" id="copyCodeBtn" data-i18n="copyCodeBtn">Copy code</button>
             </div>
-            <h2 class="visually-hidden" id="codeTitle">کد جاوااسکریپت آماده کپی</h2>
+            <h2 class="visually-hidden" id="codeTitle" data-i18n="codeTitle">Copyable JavaScript setup</h2>
             <pre class="demo-code-pre"><code id="generatedCode"></code></pre>
           </section>
         </div>
@@ -190,26 +194,26 @@
       <section id="setup-guide" class="demo-guide-grid" aria-labelledby="guideTitle">
         <article class="demo-card">
           <div class="demo-card-header">
-            <h2 class="demo-card-title" id="guideTitle">راهنمای نصب و راه‌اندازی سریع</h2>
+            <h2 class="demo-card-title" id="guideTitle" data-i18n="guideTitle">Quick Setup Guide</h2>
           </div>
-          <p class="text-body-secondary mb-3">
-            فایل‌های <code>dist/jdatepicker.css</code> و <code>dist/jdatepicker.min.js</code> را در صفحهٔ خود اضافه کنید، یا در پروژه‌های مدرن از طریق ماژول ES ایمپورت کنید:
+          <p class="text-body-secondary mb-3" data-i18n-html="guideIntro">
+            Include <code>dist/jdatepicker.css</code> and <code>dist/jdatepicker.min.js</code> on your page, or import <code>JDatepicker</code> as an ES module:
           </p>
           <div class="demo-code-card mb-3">
             <div class="demo-code-toolbar">
               <span class="small text-secondary" lang="en" dir="ltr">Quick Setup</span>
-              <button type="button" class="demo-copy-btn" id="copySetupBtn">کپی راه‌اندازی</button>
+              <button type="button" class="demo-copy-btn" id="copySetupBtn" data-i18n="copySetupBtn">Copy setup</button>
             </div>
             <pre class="demo-code-pre"><code id="quickSetupCode">&lt;link rel="stylesheet" href="dist/jdatepicker.css"&gt;
-&lt;input id="checkin" placeholder="تاریخ رفت" readonly&gt;
-&lt;input id="checkout" placeholder="تاریخ برگشت" readonly&gt;
+&lt;input id="checkin" placeholder="Check-in" readonly&gt;
+&lt;input id="checkout" placeholder="Check-out" readonly&gt;
 &lt;div id="calendar"&gt;&lt;/div&gt;
 
 &lt;script src="dist/jdatepicker.min.js"&gt;&lt;/script&gt;
 &lt;script&gt;
   const picker = new JDatepicker({
-    type: "fa",
-    language: "fa",
+    type: "en",
+    language: "en",
     twoMonths: true,
     range: true,
     defaultRange: true,
@@ -222,16 +226,16 @@
 
         <article class="demo-card">
           <div class="demo-card-header">
-            <h2 class="demo-card-title">جدول تنظیمات (Options)</h2>
+            <h2 class="demo-card-title" data-i18n="optionsTableTitle">Options Reference</h2>
           </div>
           <div class="demo-table-wrap">
             <table class="demo-table">
               <thead>
                 <tr>
-                  <th>تنظیم</th>
-                  <th>نوع / مقادیر</th>
-                  <th>پیش‌فرض</th>
-                  <th>توضیح</th>
+                  <th data-i18n="thOption">Option</th>
+                  <th data-i18n="thType">Type / Values</th>
+                  <th data-i18n="thDefault">Default</th>
+                  <th data-i18n="thDescription">Description</th>
                 </tr>
               </thead>
               <tbody>
@@ -239,79 +243,79 @@
                   <td><code>type</code></td>
                   <td><code>"fa" | "en"</code></td>
                   <td><code>"en"</code></td>
-                  <td>تقویم پیش‌فرض هنگام باز شدن: <code>"fa"</code> برای شمسی و <code>"en"</code> برای میلادی.</td>
+                  <td data-i18n-html="docType">Initial calendar system on open: <code>"fa"</code> for Jalali or <code>"en"</code> for Gregorian.</td>
                 </tr>
                 <tr>
                   <td><code>language</code></td>
                   <td><code>"fa" | "en"</code></td>
                   <td><code>"en"</code></td>
-                  <td>زبان برچسب‌ها، جهت چیدمان و فرمت نمایش تاریخ در فیلدهای ورودی.</td>
+                  <td data-i18n="docLanguage">Interface labels, layout direction, and bound input date formatting.</td>
                 </tr>
                 <tr>
                   <td><code>startDay</code></td>
                   <td><code>"sat" | "sun" | "mon" | ...</code></td>
                   <td><code>"sat"</code></td>
-                  <td>روز شروع هفته در ستون اول تقویم.</td>
+                  <td data-i18n="docStartDay">First weekday shown in the calendar grid.</td>
                 </tr>
                 <tr>
                   <td><code>twoMonths</code></td>
                   <td><code>boolean</code></td>
                   <td><code>true</code></td>
-                  <td>نمایش دو ماه کنار هم در دسکتاپ و تبلت. با <code>false</code> نمای تک‌ماهه فعال می‌شود.</td>
+                  <td data-i18n-html="docTwoMonths">Show two months side by side on desktop and tablet. Set <code>false</code> for a single-month view.</td>
                 </tr>
                 <tr>
                   <td><code>range</code></td>
                   <td><code>boolean</code></td>
                   <td><code>true</code></td>
-                  <td>فعال‌سازی انتخاب بازه (رفت و برگشت). با <code>false</code> تقویم فقط یک تاریخ انتخاب می‌کند.</td>
+                  <td data-i18n-html="docRange">Enable start/end date range selection. Set <code>false</code> for single-date selection.</td>
                 </tr>
                 <tr>
                   <td><code>defaultRange</code></td>
                   <td><code>boolean</code></td>
                   <td><code>false</code></td>
-                  <td>وقتی <code>range: true</code> است، بلافاصله پس از باز شدن تقویم تاریخ برگشت را هم می‌خواهد.</td>
+                  <td data-i18n-html="docDefaultRange">When <code>range: true</code>, prompt for the return date immediately when the picker opens.</td>
                 </tr>
                 <tr>
                   <td><code>allowCalendarSwitch</code></td>
                   <td><code>boolean</code></td>
                   <td><code>true</code></td>
-                  <td>نمایش یا مخفی‌کردن دکمهٔ سوئیچ بین تقویم شمسی و میلادی در هدر.</td>
+                  <td data-i18n="docAllowSwitch">Show or hide the Jalali / Gregorian calendar switch button in the header.</td>
                 </tr>
                 <tr>
                   <td><code>absolute</code></td>
                   <td><code>boolean</code></td>
                   <td><code>true</code></td>
-                  <td>نمایش به‌صورت پاپ‌آپ شناور (و تمام‌صفحه در موبایل). با <code>false</code> درون‌صفحه رندر می‌شود.</td>
+                  <td data-i18n-html="docAbsolute">Render as a floating popup (full screen on mobile). Set <code>false</code> to render inline.</td>
                 </tr>
                 <tr>
                   <td><code>minDate</code></td>
                   <td><code>"YYYY-MM-DD" | null</code></td>
                   <td><code>null</code></td>
-                  <td>حداقل تاریخ قابل انتخاب (به‌صورت کلید میلادی). روزهای قبل غیرفعال می‌شوند.</td>
+                  <td data-i18n="docMinDate">Minimum selectable Gregorian date key. Earlier days are disabled.</td>
                 </tr>
                 <tr>
                   <td><code>initialDate</code></td>
                   <td><code>"YYYY-MM-DD"</code></td>
-                  <td>امروز</td>
-                  <td>تاریخی که تقویم ابتدا روی ماه آن باز می‌شود.</td>
+                  <td data-i18n="docTodayDefault">Today</td>
+                  <td data-i18n="docInitialDate">Initial month opened when the calendar mounts.</td>
                 </tr>
                 <tr>
                   <td><code>prices</code></td>
                   <td><code>Object | Map | Function</code></td>
                   <td><code>undefined</code></td>
-                  <td>قیمت هر روز بر اساس کلید میلادی <code>YYYY-MM-DD</code>؛ مقدار می‌تواند عدد یا <code>{ price, color }</code> باشد.</td>
+                  <td data-i18n-html="docPrices">Per-day price keyed by <code>YYYY-MM-DD</code>; accepts a number or <code>{ price, color }</code>.</td>
                 </tr>
                 <tr>
                   <td><code>priceColor</code></td>
                   <td><code>string</code></td>
                   <td><code>undefined</code></td>
-                  <td>رنگ پیش‌فرض قیمت روزهایی که رنگ اختصاصی ندارند.</td>
+                  <td data-i18n="docPriceColor">Default CSS color for day prices without a per-day color.</td>
                 </tr>
                 <tr>
                   <td><code>onChange</code></td>
                   <td><code>({ start, end }) =&gt; void</code></td>
                   <td><code>undefined</code></td>
-                  <td>کال‌بک فراخوانی‌شده هنگام تغییر یا پاک‌شدن انتخاب.</td>
+                  <td data-i18n="docOnChange">Callback invoked whenever the selection changes or is cleared.</td>
                 </tr>
               </tbody>
             </table>
@@ -320,32 +324,32 @@
 
         <article class="demo-card">
           <div class="demo-card-header">
-            <h2 class="demo-card-title">متدها و رویدادها</h2>
+            <h2 class="demo-card-title" data-i18n="methodsTitle">Methods &amp; Events</h2>
           </div>
           <div class="demo-methods">
             <div class="demo-method-box">
               <code>bindInputs(start, end?)</code>
-              <p>متصل‌کردن یک یا دو فیلد <code>&lt;input&gt;</code> به تقویم و همگام‌سازی خودکار مقدار و ویژگی <code>data-date</code>.</p>
+              <p data-i18n-html="docBindInputs">Bind one or two <code>&lt;input&gt;</code> elements and sync formatted values plus <code>data-date</code>.</p>
             </div>
             <div class="demo-method-box">
               <code>set(target) / setAfter(target)</code>
-              <p>نصب تقویم درون المان هدف یا بلافاصله بعد از آن (مفید برای نصب مستقیم بعد از input).</p>
+              <p data-i18n="docMount">Mount the picker inside the target container or immediately after an element.</p>
             </div>
             <div class="demo-method-box">
               <code>getRange()</code>
-              <p>برگرداندن آبجکت <code>{ start, end }</code> با فرمت استاندارد میلادی <code>YYYY-MM-DD</code> یا <code>null</code>.</p>
+              <p data-i18n-html="docGetRange">Return <code>{ start, end }</code> as Gregorian <code>YYYY-MM-DD</code> keys or <code>null</code>.</p>
             </div>
             <div class="demo-method-box">
               <code>setRange(start, end?)</code>
-              <p>تنظیم برنامه‌نویسی تاریخ انتخابی یا بازه و به‌روزرسانی ورودی‌ها.</p>
+              <p data-i18n="docSetRange">Programmatically set the selected date or range and update bound inputs.</p>
             </div>
             <div class="demo-method-box">
               <code>clear() / destroy()</code>
-              <p>پاک‌کردن انتخاب فعلی یا حذف کامل کامپوننت و شنونده‌های رویداد از صفحه.</p>
+              <p data-i18n="docClearDestroy">Reset the current selection or unmount the calendar and remove event listeners.</p>
             </div>
             <div class="demo-method-box">
               <code>jdatepicker:change</code>
-              <p>رویداد سفارشی (Bubbling CustomEvent) روی المان تقویم با <code>event.detail = { start, end }</code>.</p>
+              <p data-i18n-html="docChangeEvent">Bubbling <code>CustomEvent</code> dispatched on the calendar root with <code>event.detail = { start, end }</code>.</p>
             </div>
           </div>
         </article>
@@ -359,12 +363,166 @@
 
   <script src="../dist/jdatepicker.js"></script>
   <script>
+    const translations = {
+      en: {
+        title: "JDatepicker.js — Interactive Playground & Setup Guide",
+        description: "Live interactive playground, configuration builder, and setup guide for JDatepicker.js",
+        navPlayground: "Playground",
+        navGuide: "Setup Guide",
+        heroSubtitle: "Bilingual Jalali and Gregorian travel date range picker — live preview, option configurator, and ready-to-copy setup code",
+        optionsTitle: "Options",
+        resetBtn: "Reset",
+        optTypeLabel: "Default calendar",
+        optTypeEn: "Gregorian (en)",
+        optTypeFa: "Jalali (fa)",
+        optLangLabel: "UI language",
+        optLangEn: "English (en)",
+        optLangFa: "Persian (fa)",
+        optStartDayLabel: "Week starts on",
+        optStartSat: "Saturday",
+        optStartSun: "Sunday",
+        optStartMon: "Monday",
+        optTwoMonthsTitle: "Two-month view (desktop & tablet)",
+        optTwoMonthsSub: "<code>twoMonths</code> — show 1 or 2 months side by side",
+        optRangeTitle: "Range selection",
+        optRangeSub: "<code>range</code> — turn off for single-date mode",
+        optDefaultRangeTitle: "Prompt return date on open",
+        optDefaultRangeSub: "<code>defaultRange</code> — ask for a range immediately",
+        optSwitchTitle: "Allow calendar toggle (Jalali ↔ Gregorian)",
+        optSwitchSub: "<code>allowCalendarSwitch</code> — show switch button in header",
+        optAbsoluteTitle: "Popup mode",
+        optAbsoluteSub: "<code>absolute</code> — turn off to render inline",
+        optPricesTitle: "Show daily prices",
+        optPricesSub: "<code>prices</code> — sample nightly price under days",
+        optMinDateTitle: "Restrict to today onward",
+        optMinDateSub: "<code>minDate</code> — disable past dates",
+        previewTitle: "Live Preview",
+        clearBtn: "Clear selection",
+        showSelectionBtn: "Show selected dates",
+        liveStateLabel: "Live <code>getRange()</code> output:",
+        htmlTab: "Full HTML",
+        copyCodeBtn: "Copy code",
+        codeTitle: "Copyable JavaScript setup",
+        guideTitle: "Quick Setup Guide",
+        guideIntro: "Include <code>dist/jdatepicker.css</code> and <code>dist/jdatepicker.min.js</code> on your page, or import <code>JDatepicker</code> as an ES module:",
+        copySetupBtn: "Copy setup",
+        optionsTableTitle: "Options Reference",
+        thOption: "Option",
+        thType: "Type / Values",
+        thDefault: "Default",
+        thDescription: "Description",
+        docType: 'Initial calendar system on open: <code>"fa"</code> for Jalali or <code>"en"</code> for Gregorian.',
+        docLanguage: "Interface labels, layout direction, and bound input date formatting.",
+        docStartDay: "First weekday shown in the calendar grid.",
+        docTwoMonths: "Show two months side by side on desktop and tablet. Set <code>false</code> for a single-month view.",
+        docRange: "Enable start/end date range selection. Set <code>false</code> for single-date selection.",
+        docDefaultRange: "When <code>range: true</code>, prompt for the return date immediately when the picker opens.",
+        docAllowSwitch: "Show or hide the Jalali / Gregorian calendar switch button in the header.",
+        docAbsolute: "Render as a floating popup (full screen on mobile). Set <code>false</code> to render inline.",
+        docMinDate: "Minimum selectable Gregorian date key. Earlier days are disabled.",
+        docTodayDefault: "Today",
+        docInitialDate: "Initial month opened when the calendar mounts.",
+        docPrices: "Per-day price keyed by <code>YYYY-MM-DD</code>; accepts a number or <code>{ price, color }</code>.",
+        docPriceColor: "Default CSS color for day prices without a per-day color.",
+        docOnChange: "Callback invoked whenever the selection changes or is cleared.",
+        methodsTitle: "Methods & Events",
+        docBindInputs: "Bind one or two <code>&lt;input&gt;</code> elements and sync formatted values plus <code>data-date</code>.",
+        docMount: "Mount the picker inside the target container or immediately after an element.",
+        docGetRange: "Return <code>{ start, end }</code> as Gregorian <code>YYYY-MM-DD</code> keys or <code>null</code>.",
+        docSetRange: "Programmatically set the selected date or range and update bound inputs.",
+        docClearDestroy: "Reset the current selection or unmount the calendar and remove event listeners.",
+        docChangeEvent: "Bubbling <code>CustomEvent</code> dispatched on the calendar root with <code>event.detail = { start, end }</code>.",
+        copied: "Copied ✓",
+        selectFirst: "Please choose a date first.",
+        selectedRange: (start, end) => `Selected range: ${start} to ${end}`,
+        selectedDate: (start) => `Selected date: ${start}`,
+        tripRange: (start, end) => `Trip dates: ${start} to ${end}`,
+        tripDate: (start) => `Selected date: ${start}`,
+      },
+      fa: {
+        title: "JDatepicker.js — پیش‌نمایش زنده و راهنمای راه‌اندازی",
+        description: "پیش‌نمایش زنده، تنظیمات تعاملی و راهنمای راه‌اندازی JDatepicker.js",
+        navPlayground: "پلی‌گراند",
+        navGuide: "راهنمای نصب",
+        heroSubtitle: "انتخابگر تاریخ و بازهٔ سفر با پشتیبانی کامل از تقویم شمسی و میلادی — پیش‌نمایش زنده، تنظیمات و کد آمادهٔ نصب",
+        optionsTitle: "تنظیمات کامپوننت",
+        resetBtn: "بازنشانی",
+        optTypeLabel: "تقویم پیش‌فرض",
+        optTypeEn: "میلادی (en)",
+        optTypeFa: "شمسی (fa)",
+        optLangLabel: "زبان رابط",
+        optLangEn: "انگلیسی (en)",
+        optLangFa: "فارسی (fa)",
+        optStartDayLabel: "شروع هفته",
+        optStartSat: "شنبه",
+        optStartSun: "یکشنبه",
+        optStartMon: "دوشنبه",
+        optTwoMonthsTitle: "نمای دو ماهه (دسکتاپ و تبلت)",
+        optTwoMonthsSub: "<code>twoMonths</code> — نمایش یک یا دو ماه کنار هم",
+        optRangeTitle: "امکان انتخاب بازه (رفت و برگشت)",
+        optRangeSub: "<code>range</code> — خاموش کردن = انتخاب تک‌تاریخ",
+        optDefaultRangeTitle: "درخواست پیش‌فرض تاریخ برگشت",
+        optDefaultRangeSub: "<code>defaultRange</code> — بلافاصله پس از باز شدن بازه بخواهد",
+        optSwitchTitle: "امکان سوئیچ تقویم (شمسی ↔ میلادی)",
+        optSwitchSub: "<code>allowCalendarSwitch</code> — نمایش دکمه تغییر تقویم در هدر",
+        optAbsoluteTitle: "حالت پاپ‌آپ (Popup)",
+        optAbsoluteSub: "<code>absolute</code> — خاموش کردن = نمایش درون‌صفحه",
+        optPricesTitle: "نمایش قیمت زیر روزها",
+        optPricesSub: "<code>prices</code> — قیمت نمونهٔ روزانه",
+        optMinDateTitle: "محدودیت از امروز به بعد",
+        optMinDateSub: "<code>minDate</code> — غیرفعال کردن روزهای گذشته",
+        previewTitle: "پیش‌نمایش زنده",
+        clearBtn: "پاک کردن انتخاب",
+        showSelectionBtn: "نمایش بازهٔ انتخابی",
+        liveStateLabel: "خروجی زندهٔ <code>getRange()</code>:",
+        htmlTab: "HTML کامل",
+        copyCodeBtn: "کپی کد",
+        codeTitle: "کد جاوااسکریپت آماده کپی",
+        guideTitle: "راهنمای نصب و راه‌اندازی سریع",
+        guideIntro: "فایل‌های <code>dist/jdatepicker.css</code> و <code>dist/jdatepicker.min.js</code> را در صفحهٔ خود اضافه کنید، یا در پروژه‌های مدرن از طریق ماژول ES ایمپورت کنید:",
+        copySetupBtn: "کپی راه‌اندازی",
+        optionsTableTitle: "جدول تنظیمات (Options)",
+        thOption: "تنظیم",
+        thType: "نوع / مقادیر",
+        thDefault: "پیش‌فرض",
+        thDescription: "توضیح",
+        docType: 'تقویم پیش‌فرض هنگام باز شدن: <code>"fa"</code> برای شمسی و <code>"en"</code> برای میلادی.',
+        docLanguage: "زبان برچسب‌ها، جهت چیدمان و فرمت نمایش تاریخ در فیلدهای ورودی.",
+        docStartDay: "روز شروع هفته در ستون اول تقویم.",
+        docTwoMonths: "نمایش دو ماه کنار هم در دسکتاپ و تبلت. با <code>false</code> نمای تک‌ماهه فعال می‌شود.",
+        docRange: "فعال‌سازی انتخاب بازه (رفت و برگشت). با <code>false</code> تقویم فقط یک تاریخ انتخاب می‌کند.",
+        docDefaultRange: "وقتی <code>range: true</code> است، بلافاصله پس از باز شدن تقویم تاریخ برگشت را هم می‌خواهد.",
+        docAllowSwitch: "نمایش یا مخفی‌کردن دکمهٔ سوئیچ بین تقویم شمسی و میلادی در هدر.",
+        docAbsolute: "نمایش به‌صورت پاپ‌آپ شناور (و تمام‌صفحه در موبایل). با <code>false</code> درون‌صفحه رندر می‌شود.",
+        docMinDate: "حداقل تاریخ قابل انتخاب (به‌صورت کلید میلادی). روزهای قبل غیرفعال می‌شوند.",
+        docTodayDefault: "امروز",
+        docInitialDate: "تاریخی که تقویم ابتدا روی ماه آن باز می‌شود.",
+        docPrices: "قیمت هر روز بر اساس کلید میلادی <code>YYYY-MM-DD</code>؛ مقدار می‌تواند عدد یا <code>{ price, color }</code> باشد.",
+        docPriceColor: "رنگ پیش‌فرض قیمت روزهایی که رنگ اختصاصی ندارند.",
+        docOnChange: "کال‌بک فراخوانی‌شده هنگام تغییر یا پاک‌شدن انتخاب.",
+        methodsTitle: "متدها و رویدادها",
+        docBindInputs: "متصل‌کردن یک یا دو فیلد <code>&lt;input&gt;</code> به تقویم و همگام‌سازی خودکار مقدار و ویژگی <code>data-date</code>.",
+        docMount: "نصب تقویم درون المان هدف یا بلافاصله بعد از آن (مفید برای نصب مستقیم بعد از input).",
+        docGetRange: "برگرداندن آبجکت <code>{ start, end }</code> با فرمت استاندارد میلادی <code>YYYY-MM-DD</code> یا <code>null</code>.",
+        docSetRange: "تنظیم برنامه‌نویسی تاریخ انتخابی یا بازه و به‌روزرسانی ورودی‌ها.",
+        docClearDestroy: "پاک‌کردن انتخاب فعلی یا حذف کامل کامپوننت و شنونده‌های رویداد از صفحه.",
+        docChangeEvent: "رویداد سفارشی (Bubbling CustomEvent) روی المان تقویم با <code>event.detail = { start, end }</code>.",
+        copied: "کپی شد ✓",
+        selectFirst: "ابتدا یک تاریخ انتخاب کنید.",
+        selectedRange: (start, end) => `بازهٔ انتخاب‌شده: ${start} تا ${end}`,
+        selectedDate: (start) => `تاریخ انتخاب‌شده: ${start}`,
+        tripRange: (start, end) => `بازهٔ سفر از ${start} تا ${end}`,
+        tripDate: (start) => `تاریخ انتخابی: ${start}`,
+      },
+    };
+
     const result = document.querySelector("#bookingResult");
     const liveRangeJson = document.querySelector("#liveRangeJson");
     const bookingForm = document.querySelector("#bookingForm");
     const checkin = document.querySelector("#floatingCheckin");
     const checkout = document.querySelector("#floatingCheckout");
     const checkinText = document.querySelector("#checkinText");
+    const checkoutText = document.querySelector("#checkoutText");
     const checkoutFieldLabel = document.querySelector("#checkoutFieldLabel");
     const generatedCode = document.querySelector("#generatedCode");
     const copyCodeBtn = document.querySelector("#copyCodeBtn");
@@ -373,6 +531,7 @@
     const configForm = document.querySelector("#configForm");
     const resetConfigBtn = document.querySelector("#resetConfigBtn");
     const clearPreviewBtn = document.querySelector("#clearPreviewBtn");
+    const descriptionMeta = document.querySelector('meta[name="description"]');
 
     const optTwoMonths = document.querySelector("#opt-twoMonths");
     const optRange = document.querySelector("#opt-range");
@@ -399,6 +558,7 @@
 
     let picker = null;
     let activeCodeTab = "js";
+    let pageLanguage = "en";
 
     function readConfig() {
       const type = configForm.querySelector('input[name="type"]:checked').value;
@@ -456,9 +616,10 @@
     }
 
     function buildHtmlSnippet(cfg) {
+      const fa = cfg.language === "fa";
       const inputs = cfg.range
-        ? '<input id="checkin" placeholder="تاریخ رفت" readonly>\n<input id="checkout" placeholder="تاریخ برگشت" readonly>'
-        : '<input id="checkin" placeholder="انتخاب تاریخ" readonly>';
+        ? `<input id="checkin" placeholder="${fa ? "تاریخ رفت" : "Check-in"}" readonly>\n<input id="checkout" placeholder="${fa ? "تاریخ برگشت" : "Check-out"}" readonly>`
+        : `<input id="checkin" placeholder="${fa ? "انتخاب تاریخ" : "Select date"}" readonly>`;
       const js = buildJsSnippet(cfg)
         .split("\n")
         .map((line) => (line ? `  ${line}` : ""))
@@ -476,33 +637,59 @@
     }
 
     function updateLiveState(range) {
+      const t = translations[pageLanguage];
       liveRangeJson.textContent = JSON.stringify(range);
       result.classList.remove("text-danger");
       if (!range.start) {
         result.textContent = "";
       } else if (range.end) {
-        result.textContent = `بازهٔ انتخاب‌شده: ${checkin.value} تا ${checkout.value}`;
+        result.textContent = t.selectedRange(checkin.value, checkout.value);
       } else {
-        result.textContent = `تاریخ انتخاب‌شده: ${checkin.value}`;
+        result.textContent = t.selectedDate(checkin.value);
       }
     }
 
     function syncFieldsForConfig(cfg) {
       bookingForm.classList.toggle("is-single", !cfg.range);
       checkoutFieldLabel.hidden = !cfg.range;
-      if (cfg.language === "en") {
-        checkinText.textContent = cfg.range ? "Check-in" : "Date";
-        checkin.placeholder = cfg.range ? "Choose check-in date" : "Choose a date";
-        checkout.placeholder = "Add return date";
-      } else {
+      if (cfg.language === "fa") {
         checkinText.textContent = cfg.range ? "تاریخ رفت" : "تاریخ";
+        checkoutText.textContent = "تاریخ برگشت";
         checkin.placeholder = cfg.range ? "انتخاب تاریخ رفت" : "انتخاب تاریخ";
         checkout.placeholder = "افزودن تاریخ برگشت";
+      } else {
+        checkinText.textContent = cfg.range ? "Check-in" : "Date";
+        checkoutText.textContent = "Check-out";
+        checkin.placeholder = cfg.range ? "Choose check-in date" : "Choose a date";
+        checkout.placeholder = "Add return date";
       }
     }
 
     function renderCode(cfg) {
       generatedCode.textContent = activeCodeTab === "js" ? buildJsSnippet(cfg) : buildHtmlSnippet(cfg);
+    }
+
+    function setPageLanguage(lang) {
+      pageLanguage = lang === "fa" ? "fa" : "en";
+      const t = translations[pageLanguage];
+      document.documentElement.lang = pageLanguage;
+      document.documentElement.dir = pageLanguage === "fa" ? "rtl" : "ltr";
+      document.title = t.title;
+      descriptionMeta.setAttribute("content", t.description);
+
+      document.querySelectorAll("[data-page-lang]").forEach((btn) => {
+        btn.classList.toggle("is-active", btn.dataset.pageLang === pageLanguage);
+      });
+      document.querySelectorAll("[data-i18n]").forEach((node) => {
+        const key = node.dataset.i18n;
+        if (typeof t[key] === "string") node.textContent = t[key];
+      });
+      document.querySelectorAll("[data-i18n-html]").forEach((node) => {
+        const key = node.dataset.i18nHtml;
+        if (typeof t[key] === "string") node.innerHTML = t[key];
+      });
+
+      if (picker) updateLiveState(picker.getRange());
     }
 
     function mountPlayground() {
@@ -541,7 +728,7 @@
       updateLiveState(picker.getRange());
     }
 
-    async function copyText(text, button) {
+    async function copyText(text, button, resetKey) {
       try {
         await navigator.clipboard.writeText(text);
       } catch {
@@ -554,20 +741,23 @@
         document.execCommand("copy");
         temp.remove();
       }
-      const prev = button.textContent;
-      button.textContent = "کپی شد ✓";
+      button.textContent = translations[pageLanguage].copied;
       button.classList.add("is-copied");
       setTimeout(() => {
-        button.textContent = prev;
+        button.textContent = translations[pageLanguage][resetKey];
         button.classList.remove("is-copied");
       }, 1500);
     }
 
+    document.querySelectorAll("[data-page-lang]").forEach((btn) => {
+      btn.addEventListener("click", () => setPageLanguage(btn.dataset.pageLang));
+    });
+
     configForm.addEventListener("change", mountPlayground);
 
     resetConfigBtn.addEventListener("click", () => {
-      document.querySelector("#opt-type-fa").checked = true;
-      document.querySelector("#opt-lang-fa").checked = true;
+      document.querySelector("#opt-type-en").checked = true;
+      document.querySelector("#opt-lang-en").checked = true;
       document.querySelector("#opt-start-sat").checked = true;
       optTwoMonths.checked = true;
       optRange.checked = true;
@@ -597,18 +787,20 @@
       });
     });
 
-    copyCodeBtn.addEventListener("click", () => copyText(generatedCode.textContent, copyCodeBtn));
-    copySetupBtn.addEventListener("click", () => copyText(quickSetupCode.textContent, copySetupBtn));
+    copyCodeBtn.addEventListener("click", () => copyText(generatedCode.textContent, copyCodeBtn, "copyCodeBtn"));
+    copySetupBtn.addEventListener("click", () => copyText(quickSetupCode.textContent, copySetupBtn, "copySetupBtn"));
 
     bookingForm.addEventListener("submit", (event) => {
       event.preventDefault();
+      const t = translations[pageLanguage];
       const { start, end } = picker.getRange();
       result.classList.toggle("text-danger", !start);
-      if (!start) result.textContent = "ابتدا یک تاریخ انتخاب کنید.";
-      else if (end) result.textContent = `بازهٔ سفر از ${checkin.value} تا ${checkout.value}`;
-      else result.textContent = `تاریخ انتخابی: ${checkin.value}`;
+      if (!start) result.textContent = t.selectFirst;
+      else if (end) result.textContent = t.tripRange(checkin.value, checkout.value);
+      else result.textContent = t.tripDate(checkin.value);
     });
 
+    setPageLanguage("en");
     mountPlayground();
   </script>
 </body>
