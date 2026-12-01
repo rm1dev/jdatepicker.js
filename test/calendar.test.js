@@ -63,8 +63,11 @@ describe("calendar localization", () => {
   test("independently formats calendar, language and weekday start", () => {
     const date = parseDateKey("2024-03-20");
     expect(formatCalendarDate(date, "fa", "fa", "input")).toBe("۱۴۰۳/۰۱/۰۱");
+    expect(formatCalendarDate(date, "fa", "fa", "dayMonth")).toBe("۱ فروردین");
     expect(formatCalendarDate(date, "fa", "en", "month")).toBe("Farvardin 1403");
     expect(formatCalendarDate(date, "en", "fa", "month")).toBe("مارس ۲۰۲۴");
+    expect(formatCalendarDate(date, "en", "fa", "dayMonth")).toBe("۲۰ مارس");
+    expect(formatCalendarDate(date, "en", "en", "dayMonth")).toBe("March 20");
     expect(formatCalendarDate(date, "en", "en")).toBe("Wednesday, March 20, 2024");
     expect(weekdayLabels("fa", "sat")[0]).toEqual({ short: "ش", long: "شنبه" });
     expect(weekdayLabels("en", "mon").at(-1)).toEqual({ short: "Sun", long: "Sunday" });

@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="description" content="نمونهٔ انتخاب بازهٔ شمسی و میلادی با JDatepicker.js">
+  <meta name="description" content="پیشنمایش زنده، تنظیمات و راهنمای راه‌اندازی JDatepicker.js">
   <meta name="theme-color" content="#212529">
-  <title>JDatepicker.js</title>
+  <title>JDatepicker.js — Playground & Setup Guide</title>
   <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet">
   <link href="bootstrap.min.css" rel="stylesheet">
   <link href="../dist/jdatepicker.css" rel="stylesheet">
@@ -18,68 +18,369 @@
         <img src="logo.png" alt="JDatepicker.js" height="46">
       </a>
       <nav class="demo-links" aria-label="پیوندهای پروژه" lang="en" dir="ltr">
+        <a href="#playground">Playground</a>
+        <a href="#setup-guide">Setup Guide</a>
         <a href="https://rm1.ir">My Page</a>
-        <a href="https://www.instagram.com/moghaddam24/">Instagram</a>
-        <a href="https://www.linkedin.com/in/rm1ir/">LinkedIn</a>
         <a class="btn btn-warning" href="https://github.com/rm1dev/JDatepicker.js">GitHub</a>
       </nav>
     </div>
   </header>
 
   <main>
-    <div class="px-3 py-4 text-center">
+    <section class="demo-hero">
       <h1 class="display-5 fw-bold text-body-emphasis" lang="en" dir="ltr">JDatepicker.js</h1>
-      <p class="lead mb-0">انتخاب تاریخ رفت و برگشت در تقویم شمسی و میلادی</p>
+      <p class="mb-0">انتخابگر تاریخ و بازهٔ سفر با پشتیبانی کامل از تقویم شمسی و میلادی — پیشنمایش زنده، تنظیمات و کد آمادهٔ نصب</p>
+    </section>
+
+    <div class="demo-shell">
+      <section id="playground" class="demo-playground" aria-labelledby="playgroundTitle">
+        <aside class="demo-card" aria-label="تنظیمات کامپوننت">
+          <div class="demo-card-header">
+            <h2 class="demo-card-title" id="playgroundTitle">تنظیمات کامپوننت</h2>
+            <button type="button" class="btn btn-sm btn-outline-secondary" id="resetConfigBtn">بازنشانی</button>
+          </div>
+
+          <form id="configForm" class="demo-controls">
+            <div class="demo-control-group">
+              <span class="demo-control-label">
+                <span>تقویم پیش‌فرض</span>
+                <code>type</code>
+              </span>
+              <div class="demo-segmented" role="radiogroup" aria-label="تقویم پیش‌فرض">
+                <input type="radio" name="type" id="opt-type-fa" value="fa" checked>
+                <label for="opt-type-fa">شمسی (fa)</label>
+                <input type="radio" name="type" id="opt-type-en" value="en">
+                <label for="opt-type-en">میلادی (en)</label>
+              </div>
+            </div>
+
+            <div class="demo-control-group">
+              <span class="demo-control-label">
+                <span>زبان رابط</span>
+                <code>language</code>
+              </span>
+              <div class="demo-segmented" role="radiogroup" aria-label="زبان رابط">
+                <input type="radio" name="language" id="opt-lang-fa" value="fa" checked>
+                <label for="opt-lang-fa">فارسی (fa)</label>
+                <input type="radio" name="language" id="opt-lang-en" value="en">
+                <label for="opt-lang-en">انگلیسی (en)</label>
+              </div>
+            </div>
+
+            <div class="demo-control-group">
+              <span class="demo-control-label">
+                <span>شروع هفته</span>
+                <code>startDay</code>
+              </span>
+              <div class="demo-segmented" role="radiogroup" aria-label="شروع هفته">
+                <input type="radio" name="startDay" id="opt-start-sat" value="sat" checked>
+                <label for="opt-start-sat">شنبه</label>
+                <input type="radio" name="startDay" id="opt-start-sun" value="sun">
+                <label for="opt-start-sun">یکشنبه</label>
+                <input type="radio" name="startDay" id="opt-start-mon" value="mon">
+                <label for="opt-start-mon">دوشنبه</label>
+              </div>
+            </div>
+
+            <div class="demo-switch-list">
+              <label class="demo-switch-item" for="opt-twoMonths">
+                <span class="demo-switch-text">
+                  <span class="demo-switch-title">نمای دو ماهه (دسکتاپ و تبلت)</span>
+                  <span class="demo-switch-sub"><code>twoMonths</code> — نمایش یک یا دو ماه کنار هم</span>
+                </span>
+                <input class="form-check-input" type="checkbox" role="switch" id="opt-twoMonths" checked>
+              </label>
+
+              <label class="demo-switch-item" for="opt-range">
+                <span class="demo-switch-text">
+                  <span class="demo-switch-title">امکان انتخاب بازه (رفت و برگشت)</span>
+                  <span class="demo-switch-sub"><code>range</code> — خاموش کردن = انتخاب تک‌تاریخ</span>
+                </span>
+                <input class="form-check-input" type="checkbox" role="switch" id="opt-range" checked>
+              </label>
+
+              <label class="demo-switch-item" for="opt-defaultRange">
+                <span class="demo-switch-text">
+                  <span class="demo-switch-title">درخواست پیش‌فرض تاریخ برگشت</span>
+                  <span class="demo-switch-sub"><code>defaultRange</code> — بلافاصله پس از باز شدن بازه بخواهد</span>
+                </span>
+                <input class="form-check-input" type="checkbox" role="switch" id="opt-defaultRange">
+              </label>
+
+              <label class="demo-switch-item" for="opt-allowCalendarSwitch">
+                <span class="demo-switch-text">
+                  <span class="demo-switch-title">امکان سوئیچ تقویم (شمسی ↔ میلادی)</span>
+                  <span class="demo-switch-sub"><code>allowCalendarSwitch</code> — نمایش دکمه تغییر تقویم در هدر</span>
+                </span>
+                <input class="form-check-input" type="checkbox" role="switch" id="opt-allowCalendarSwitch" checked>
+              </label>
+
+              <label class="demo-switch-item" for="opt-absolute">
+                <span class="demo-switch-text">
+                  <span class="demo-switch-title">حالت پاپ‌آپ (Popup)</span>
+                  <span class="demo-switch-sub"><code>absolute</code> — خاموش کردن = نمایش درون‌صفحه</span>
+                </span>
+                <input class="form-check-input" type="checkbox" role="switch" id="opt-absolute" checked>
+              </label>
+
+              <label class="demo-switch-item" for="opt-prices">
+                <span class="demo-switch-text">
+                  <span class="demo-switch-title">نمایش قیمت زیر روزها</span>
+                  <span class="demo-switch-sub"><code>prices</code> — قیمت نمونهٔ روزانه</span>
+                </span>
+                <input class="form-check-input" type="checkbox" role="switch" id="opt-prices" checked>
+              </label>
+
+              <label class="demo-switch-item" for="opt-minDate">
+                <span class="demo-switch-text">
+                  <span class="demo-switch-title">محدودیت از امروز به بعد</span>
+                  <span class="demo-switch-sub"><code>minDate</code> — غیرفعال کردن روزهای گذشته</span>
+                </span>
+                <input class="form-check-input" type="checkbox" role="switch" id="opt-minDate" checked>
+              </label>
+            </div>
+          </form>
+        </aside>
+
+        <div class="demo-preview-stack">
+          <section class="demo-card" aria-labelledby="previewTitle">
+            <div class="demo-card-header">
+              <h2 class="demo-card-title" id="previewTitle">پیش‌نمایش زنده</h2>
+              <button type="button" class="btn btn-sm btn-outline-primary" id="clearPreviewBtn">پاک کردن انتخاب</button>
+            </div>
+
+            <form class="demo-fields" id="bookingForm">
+              <label for="floatingCheckin" id="checkinFieldLabel">
+                <span id="checkinText">تاریخ رفت</span>
+                <input type="text" class="form-control" name="checkin" id="floatingCheckin" placeholder="انتخاب تاریخ رفت" readonly>
+              </label>
+              <label for="floatingCheckout" id="checkoutFieldLabel">
+                <span id="checkoutText">تاریخ برگشت</span>
+                <input type="text" class="form-control" name="checkout" id="floatingCheckout" placeholder="افزودن تاریخ برگشت" readonly>
+              </label>
+            </form>
+
+            <div id="example-1"></div>
+
+            <div class="demo-actions">
+              <button class="btn btn-primary" type="submit" form="bookingForm">نمایش بازهٔ انتخابی</button>
+              <output class="demo-result" id="bookingResult" role="status" for="floatingCheckin floatingCheckout"></output>
+            </div>
+
+            <div class="demo-live-state">
+              <span>خروجی زندهٔ <code>getRange()</code>:</span>
+              <code id="liveRangeJson" dir="ltr">{ start: null, end: null }</code>
+            </div>
+          </section>
+
+          <section class="demo-code-card" aria-labelledby="codeTitle">
+            <div class="demo-code-toolbar">
+              <div class="demo-code-tabs" role="tablist" aria-label="فرمت کد">
+                <button type="button" class="demo-code-tab is-active" id="tabJs" data-code-tab="js" role="tab" aria-selected="true">JavaScript</button>
+                <button type="button" class="demo-code-tab" id="tabHtml" data-code-tab="html" role="tab" aria-selected="false">HTML کامل</button>
+              </div>
+              <button type="button" class="demo-copy-btn" id="copyCodeBtn">کپی کد</button>
+            </div>
+            <h2 class="visually-hidden" id="codeTitle">کد جاوااسکریپت آماده کپی</h2>
+            <pre class="demo-code-pre"><code id="generatedCode"></code></pre>
+          </section>
+        </div>
+      </section>
+
+      <section id="setup-guide" class="demo-guide-grid" aria-labelledby="guideTitle">
+        <article class="demo-card">
+          <div class="demo-card-header">
+            <h2 class="demo-card-title" id="guideTitle">راهنمای نصب و راه‌اندازی سریع</h2>
+          </div>
+          <p class="text-body-secondary mb-3">
+            فایل‌های <code>dist/jdatepicker.css</code> و <code>dist/jdatepicker.min.js</code> را در صفحهٔ خود اضافه کنید، یا در پروژه‌های مدرن از طریق ماژول ES ایمپورت کنید:
+          </p>
+          <div class="demo-code-card mb-3">
+            <div class="demo-code-toolbar">
+              <span class="small text-secondary" lang="en" dir="ltr">Quick Setup</span>
+              <button type="button" class="demo-copy-btn" id="copySetupBtn">کپی راه‌اندازی</button>
+            </div>
+            <pre class="demo-code-pre"><code id="quickSetupCode">&lt;link rel="stylesheet" href="dist/jdatepicker.css"&gt;
+&lt;input id="checkin" placeholder="تاریخ رفت" readonly&gt;
+&lt;input id="checkout" placeholder="تاریخ برگشت" readonly&gt;
+&lt;div id="calendar"&gt;&lt;/div&gt;
+
+&lt;script src="dist/jdatepicker.min.js"&gt;&lt;/script&gt;
+&lt;script&gt;
+  const picker = new JDatepicker({
+    type: "fa",
+    language: "fa",
+    twoMonths: true,
+    range: true,
+    defaultRange: true,
+    allowCalendarSwitch: true,
+  });
+  picker.bindInputs("#checkin", "#checkout").set("#calendar");
+&lt;/script&gt;</code></pre>
+          </div>
+        </article>
+
+        <article class="demo-card">
+          <div class="demo-card-header">
+            <h2 class="demo-card-title">جدول تنظیمات (Options)</h2>
+          </div>
+          <div class="demo-table-wrap">
+            <table class="demo-table">
+              <thead>
+                <tr>
+                  <th>تنظیم</th>
+                  <th>نوع / مقادیر</th>
+                  <th>پیش‌فرض</th>
+                  <th>توضیح</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>type</code></td>
+                  <td><code>"fa" | "en"</code></td>
+                  <td><code>"en"</code></td>
+                  <td>تقویم پیش‌فرض هنگام باز شدن: <code>"fa"</code> برای شمسی و <code>"en"</code> برای میلادی.</td>
+                </tr>
+                <tr>
+                  <td><code>language</code></td>
+                  <td><code>"fa" | "en"</code></td>
+                  <td><code>"en"</code></td>
+                  <td>زبان برچسب‌ها، جهت چیدمان و فرمت نمایش تاریخ در فیلدهای ورودی.</td>
+                </tr>
+                <tr>
+                  <td><code>startDay</code></td>
+                  <td><code>"sat" | "sun" | "mon" | ...</code></td>
+                  <td><code>"sat"</code></td>
+                  <td>روز شروع هفته در ستون اول تقویم.</td>
+                </tr>
+                <tr>
+                  <td><code>twoMonths</code></td>
+                  <td><code>boolean</code></td>
+                  <td><code>true</code></td>
+                  <td>نمایش دو ماه کنار هم در دسکتاپ و تبلت. با <code>false</code> نمای تک‌ماهه فعال می‌شود.</td>
+                </tr>
+                <tr>
+                  <td><code>range</code></td>
+                  <td><code>boolean</code></td>
+                  <td><code>true</code></td>
+                  <td>فعال‌سازی انتخاب بازه (رفت و برگشت). با <code>false</code> تقویم فقط یک تاریخ انتخاب می‌کند.</td>
+                </tr>
+                <tr>
+                  <td><code>defaultRange</code></td>
+                  <td><code>boolean</code></td>
+                  <td><code>false</code></td>
+                  <td>وقتی <code>range: true</code> است، بلافاصله پس از باز شدن تقویم تاریخ برگشت را هم می‌خواهد.</td>
+                </tr>
+                <tr>
+                  <td><code>allowCalendarSwitch</code></td>
+                  <td><code>boolean</code></td>
+                  <td><code>true</code></td>
+                  <td>نمایش یا مخفی‌کردن دکمهٔ سوئیچ بین تقویم شمسی و میلادی در هدر.</td>
+                </tr>
+                <tr>
+                  <td><code>absolute</code></td>
+                  <td><code>boolean</code></td>
+                  <td><code>true</code></td>
+                  <td>نمایش به‌صورت پاپ‌آپ شناور (و تمام‌صفحه در موبایل). با <code>false</code> درون‌صفحه رندر می‌شود.</td>
+                </tr>
+                <tr>
+                  <td><code>minDate</code></td>
+                  <td><code>"YYYY-MM-DD" | null</code></td>
+                  <td><code>null</code></td>
+                  <td>حداقل تاریخ قابل انتخاب (به‌صورت کلید میلادی). روزهای قبل غیرفعال می‌شوند.</td>
+                </tr>
+                <tr>
+                  <td><code>initialDate</code></td>
+                  <td><code>"YYYY-MM-DD"</code></td>
+                  <td>امروز</td>
+                  <td>تاریخی که تقویم ابتدا روی ماه آن باز می‌شود.</td>
+                </tr>
+                <tr>
+                  <td><code>prices</code></td>
+                  <td><code>Object | Map | Function</code></td>
+                  <td><code>undefined</code></td>
+                  <td>قیمت هر روز بر اساس کلید میلادی <code>YYYY-MM-DD</code>؛ مقدار می‌تواند عدد یا <code>{ price, color }</code> باشد.</td>
+                </tr>
+                <tr>
+                  <td><code>priceColor</code></td>
+                  <td><code>string</code></td>
+                  <td><code>undefined</code></td>
+                  <td>رنگ پیش‌فرض قیمت روزهایی که رنگ اختصاصی ندارند.</td>
+                </tr>
+                <tr>
+                  <td><code>onChange</code></td>
+                  <td><code>({ start, end }) =&gt; void</code></td>
+                  <td><code>undefined</code></td>
+                  <td>کال‌بک فراخوانی‌شده هنگام تغییر یا پاک‌شدن انتخاب.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+
+        <article class="demo-card">
+          <div class="demo-card-header">
+            <h2 class="demo-card-title">متدها و رویدادها</h2>
+          </div>
+          <div class="demo-methods">
+            <div class="demo-method-box">
+              <code>bindInputs(start, end?)</code>
+              <p>متصل‌کردن یک یا دو فیلد <code>&lt;input&gt;</code> به تقویم و همگام‌سازی خودکار مقدار و ویژگی <code>data-date</code>.</p>
+            </div>
+            <div class="demo-method-box">
+              <code>set(target) / setAfter(target)</code>
+              <p>نصب تقویم درون المان هدف یا بلافاصله بعد از آن (مفید برای نصب مستقیم بعد از input).</p>
+            </div>
+            <div class="demo-method-box">
+              <code>getRange()</code>
+              <p>برگرداندن آبجکت <code>{ start, end }</code> با فرمت استاندارد میلادی <code>YYYY-MM-DD</code> یا <code>null</code>.</p>
+            </div>
+            <div class="demo-method-box">
+              <code>setRange(start, end?)</code>
+              <p>تنظیم برنامه‌نویسی تاریخ انتخابی یا بازه و به‌روزرسانی ورودی‌ها.</p>
+            </div>
+            <div class="demo-method-box">
+              <code>clear() / destroy()</code>
+              <p>پاک‌کردن انتخاب فعلی یا حذف کامل کامپوننت و شنونده‌های رویداد از صفحه.</p>
+            </div>
+            <div class="demo-method-box">
+              <code>jdatepicker:change</code>
+              <p>رویداد سفارشی (Bubbling CustomEvent) روی المان تقویم با <code>event.detail = { start, end }</code>.</p>
+            </div>
+          </div>
+        </article>
+      </section>
     </div>
-
-    <section class="demo-section" aria-labelledby="bookingTitle">
-      <h2 class="h4" id="bookingTitle">تاریخ سفر</h2>
-      <p class="demo-description">برای انتخاب تاریخ روی فیلد کلیک کنید. قیمت‌ها در نمای موبایل نمونه‌اند.</p>
-      <form class="demo-fields" id="bookingForm">
-        <label for="floatingCheckin">
-          تاریخ رفت
-          <input type="text" class="form-control" name="checkin" id="floatingCheckin" placeholder="انتخاب تاریخ رفت" readonly>
-        </label>
-        <label for="floatingCheckout">
-          تاریخ برگشت
-          <input type="text" class="form-control" name="checkout" id="floatingCheckout" placeholder="افزودن تاریخ برگشت" readonly>
-        </label>
-      </form>
-      <div id="example-1"></div>
-      <div class="demo-actions">
-        <button class="btn btn-primary" type="submit" form="bookingForm">نمایش بازهٔ انتخابی</button>
-        <output class="demo-result" id="bookingResult" role="status" for="floatingCheckin floatingCheckout"></output>
-      </div>
-    </section>
-
-    <section class="container px-4 py-4" lang="en" dir="ltr">
-      <h2 class="h4 pb-2 border-bottom">Key Features</h2>
-      <div class="row g-3">
-        <div class="col-md-4">
-          <h3 class="h5">Multilingual Interface</h3>
-          <p>Display calendar controls in Persian or English.</p>
-        </div>
-        <div class="col-md-4">
-          <h3 class="h5">Dual Calendar Support</h3>
-          <p>Switch between Gregorian and Jalali calendars.</p>
-        </div>
-        <div class="col-md-4">
-          <h3 class="h5">Mobile Navigation</h3>
-          <p>Choose dates in a full-screen calendar with vertically stacked months.</p>
-        </div>
-      </div>
-    </section>
   </main>
 
   <footer class="container py-3 border-top" lang="en" dir="ltr">
-    <p class="mb-0 text-body-secondary">© 2024 Reza Moghaddam</p>
+    <p class="mb-0 text-body-secondary">© 2024 Reza Moghaddam — JDatepicker.js</p>
   </footer>
 
   <script src="../dist/jdatepicker.js"></script>
   <script>
     const result = document.querySelector("#bookingResult");
+    const liveRangeJson = document.querySelector("#liveRangeJson");
+    const bookingForm = document.querySelector("#bookingForm");
     const checkin = document.querySelector("#floatingCheckin");
     const checkout = document.querySelector("#floatingCheckout");
+    const checkinText = document.querySelector("#checkinText");
+    const checkoutFieldLabel = document.querySelector("#checkoutFieldLabel");
+    const generatedCode = document.querySelector("#generatedCode");
+    const copyCodeBtn = document.querySelector("#copyCodeBtn");
+    const copySetupBtn = document.querySelector("#copySetupBtn");
+    const quickSetupCode = document.querySelector("#quickSetupCode");
+    const configForm = document.querySelector("#configForm");
+    const resetConfigBtn = document.querySelector("#resetConfigBtn");
+    const clearPreviewBtn = document.querySelector("#clearPreviewBtn");
+
+    const optTwoMonths = document.querySelector("#opt-twoMonths");
+    const optRange = document.querySelector("#opt-range");
+    const optDefaultRange = document.querySelector("#opt-defaultRange");
+    const optAllowSwitch = document.querySelector("#opt-allowCalendarSwitch");
+    const optAbsolute = document.querySelector("#opt-absolute");
+    const optPrices = document.querySelector("#opt-prices");
+    const optMinDate = document.querySelector("#opt-minDate");
 
     function localDateKey(date) {
       const month = String(date.getMonth() + 1).padStart(2, "0");
@@ -88,32 +389,227 @@
     }
 
     const today = new Date();
-    const samplePrices = [null, 14000, { price: 11000, color: "#268640" }, 13000, 12000, 14800, null];
+    const todayKey = localDateKey(today);
+    const samplePrices = [null, 14000, { price: 11000, color: "#15803d" }, 13000, 12000, 14800, null];
     const prices = {};
     for (let offset = 1; offset <= 62; offset += 1) {
       const date = new Date(today.getFullYear(), today.getMonth(), today.getDate() + offset);
       prices[localDateKey(date)] = samplePrices[(offset + Math.floor(offset / 7)) % samplePrices.length];
     }
-    const picker = new JDatepicker({
-      type: "fa",
-      language: "fa",
-      startDay: "sat",
-      minDate: localDateKey(today),
-      prices,
-      onChange() {
-        result.textContent = "";
-      },
-    });
-    picker.bindInputs("#floatingCheckin", "#floatingCheckout").set("#example-1");
 
-    document.querySelector("#bookingForm").addEventListener("submit", (event) => {
+    let picker = null;
+    let activeCodeTab = "js";
+
+    function readConfig() {
+      const type = configForm.querySelector('input[name="type"]:checked').value;
+      const language = configForm.querySelector('input[name="language"]:checked').value;
+      const startDay = configForm.querySelector('input[name="startDay"]:checked').value;
+      const range = optRange.checked;
+      optDefaultRange.disabled = !range;
+      return {
+        type,
+        language,
+        startDay,
+        twoMonths: optTwoMonths.checked,
+        range,
+        defaultRange: range ? optDefaultRange.checked : false,
+        allowCalendarSwitch: optAllowSwitch.checked,
+        absolute: optAbsolute.checked,
+        usePrices: optPrices.checked,
+        useMinDate: optMinDate.checked,
+      };
+    }
+
+    function buildJsSnippet(cfg) {
+      const lines = [
+        "const picker = new JDatepicker({",
+        `  type: "${cfg.type}",`,
+        `  language: "${cfg.language}",`,
+        `  startDay: "${cfg.startDay}",`,
+        `  twoMonths: ${cfg.twoMonths},`,
+        `  range: ${cfg.range},`,
+      ];
+      if (cfg.range) lines.push(`  defaultRange: ${cfg.defaultRange},`);
+      lines.push(
+        `  allowCalendarSwitch: ${cfg.allowCalendarSwitch},`,
+        `  absolute: ${cfg.absolute},`,
+      );
+      if (cfg.useMinDate) lines.push(`  minDate: "${todayKey}",`);
+      if (cfg.usePrices) {
+        lines.push(
+          "  prices: {",
+          `    "${todayKey}": { price: 11000, color: "#15803d" },`,
+          "  },",
+        );
+      }
+      lines.push(
+        "  onChange({ start, end }) {",
+        "    console.log({ start, end });",
+        "  },",
+        "});",
+        "",
+        cfg.range
+          ? 'picker.bindInputs("#checkin", "#checkout").set("#calendar");'
+          : 'picker.bindInputs("#checkin").set("#calendar");',
+      );
+      return lines.join("\n");
+    }
+
+    function buildHtmlSnippet(cfg) {
+      const inputs = cfg.range
+        ? '<input id="checkin" placeholder="تاریخ رفت" readonly>\n<input id="checkout" placeholder="تاریخ برگشت" readonly>'
+        : '<input id="checkin" placeholder="انتخاب تاریخ" readonly>';
+      const js = buildJsSnippet(cfg)
+        .split("\n")
+        .map((line) => (line ? `  ${line}` : ""))
+        .join("\n");
+      return [
+        '<link rel="stylesheet" href="dist/jdatepicker.css">',
+        inputs,
+        '<div id="calendar"></div>',
+        "",
+        '<script src="dist/jdatepicker.min.js"><\/script>',
+        "<script>",
+        js,
+        "<\/script>",
+      ].join("\n");
+    }
+
+    function updateLiveState(range) {
+      liveRangeJson.textContent = JSON.stringify(range);
+      result.classList.remove("text-danger");
+      if (!range.start) {
+        result.textContent = "";
+      } else if (range.end) {
+        result.textContent = `بازهٔ انتخاب‌شده: ${checkin.value} تا ${checkout.value}`;
+      } else {
+        result.textContent = `تاریخ انتخاب‌شده: ${checkin.value}`;
+      }
+    }
+
+    function syncFieldsForConfig(cfg) {
+      bookingForm.classList.toggle("is-single", !cfg.range);
+      checkoutFieldLabel.hidden = !cfg.range;
+      if (cfg.language === "en") {
+        checkinText.textContent = cfg.range ? "Check-in" : "Date";
+        checkin.placeholder = cfg.range ? "Choose check-in date" : "Choose a date";
+        checkout.placeholder = "Add return date";
+      } else {
+        checkinText.textContent = cfg.range ? "تاریخ رفت" : "تاریخ";
+        checkin.placeholder = cfg.range ? "انتخاب تاریخ رفت" : "انتخاب تاریخ";
+        checkout.placeholder = "افزودن تاریخ برگشت";
+      }
+    }
+
+    function renderCode(cfg) {
+      generatedCode.textContent = activeCodeTab === "js" ? buildJsSnippet(cfg) : buildHtmlSnippet(cfg);
+    }
+
+    function mountPlayground() {
+      const cfg = readConfig();
+      const previous = picker?.getRange();
+      picker?.destroy();
+
+      syncFieldsForConfig(cfg);
+      renderCode(cfg);
+
+      picker = new JDatepicker({
+        type: cfg.type,
+        language: cfg.language,
+        startDay: cfg.startDay,
+        twoMonths: cfg.twoMonths,
+        range: cfg.range,
+        defaultRange: cfg.defaultRange,
+        allowCalendarSwitch: cfg.allowCalendarSwitch,
+        absolute: cfg.absolute,
+        minDate: cfg.useMinDate ? todayKey : null,
+        prices: cfg.usePrices ? prices : undefined,
+        onChange(range) {
+          updateLiveState(range);
+        },
+      });
+
+      if (cfg.range) picker.bindInputs("#floatingCheckin", "#floatingCheckout").set("#example-1");
+      else picker.bindInputs("#floatingCheckin").set("#example-1");
+
+      if (previous?.start) {
+        const end = cfg.range ? previous.end : null;
+        if (!cfg.useMinDate || previous.start >= todayKey) {
+          picker.setRange(previous.start, end);
+        }
+      }
+      updateLiveState(picker.getRange());
+    }
+
+    async function copyText(text, button) {
+      try {
+        await navigator.clipboard.writeText(text);
+      } catch {
+        const temp = document.createElement("textarea");
+        temp.value = text;
+        temp.style.position = "fixed";
+        temp.style.opacity = "0";
+        document.body.append(temp);
+        temp.select();
+        document.execCommand("copy");
+        temp.remove();
+      }
+      const prev = button.textContent;
+      button.textContent = "کپی شد ✓";
+      button.classList.add("is-copied");
+      setTimeout(() => {
+        button.textContent = prev;
+        button.classList.remove("is-copied");
+      }, 1500);
+    }
+
+    configForm.addEventListener("change", mountPlayground);
+
+    resetConfigBtn.addEventListener("click", () => {
+      document.querySelector("#opt-type-fa").checked = true;
+      document.querySelector("#opt-lang-fa").checked = true;
+      document.querySelector("#opt-start-sat").checked = true;
+      optTwoMonths.checked = true;
+      optRange.checked = true;
+      optDefaultRange.checked = false;
+      optAllowSwitch.checked = true;
+      optAbsolute.checked = true;
+      optPrices.checked = true;
+      optMinDate.checked = true;
+      picker?.clear();
+      mountPlayground();
+    });
+
+    clearPreviewBtn.addEventListener("click", () => {
+      picker?.clear();
+      result.textContent = "";
+    });
+
+    document.querySelectorAll("[data-code-tab]").forEach((tab) => {
+      tab.addEventListener("click", () => {
+        activeCodeTab = tab.dataset.codeTab;
+        document.querySelectorAll("[data-code-tab]").forEach((node) => {
+          const active = node === tab;
+          node.classList.toggle("is-active", active);
+          node.setAttribute("aria-selected", String(active));
+        });
+        renderCode(readConfig());
+      });
+    });
+
+    copyCodeBtn.addEventListener("click", () => copyText(generatedCode.textContent, copyCodeBtn));
+    copySetupBtn.addEventListener("click", () => copyText(quickSetupCode.textContent, copySetupBtn));
+
+    bookingForm.addEventListener("submit", (event) => {
       event.preventDefault();
       const { start, end } = picker.getRange();
       result.classList.toggle("text-danger", !start);
-      if (!start) result.textContent = "تاریخ رفت را انتخاب کنید.";
-      else if (end) result.textContent = "بازهٔ سفر از " + checkin.value + " تا " + checkout.value;
-      else result.textContent = "تاریخ رفت " + checkin.value;
+      if (!start) result.textContent = "ابتدا یک تاریخ انتخاب کنید.";
+      else if (end) result.textContent = `بازهٔ سفر از ${checkin.value} تا ${checkout.value}`;
+      else result.textContent = `تاریخ انتخابی: ${checkin.value}`;
     });
+
+    mountPlayground();
   </script>
 </body>
 </html>

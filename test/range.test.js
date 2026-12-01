@@ -35,3 +35,37 @@ test("preserves date keys across calendar switches and reports selection changes
   picker.clear();
   expect(changes).toEqual([range, { start: null, end: null }]);
 });
+
+test("supports single-month, single-date, defaultRange, and calendar-switch options", () => {
+  const single = new JDatepicker({
+    type: "fa",
+    initialDate: "2026-12-01",
+    twoMonths: false,
+    range: false,
+    allowCalendarSwitch: false,
+  });
+
+  expect(single.monthCreator()).toHaveLength(1);
+  expect(single.options.allowCalendarSwitch).toBe(false);
+
+  single.choose("2026-12-10");
+  expect(single.getRange()).toEqual({ start: "2026-12-10", end: null });
+  single.choose("2026-12-15");
+  expect(single.getRange()).toEqual({ start: "2026-12-15", end: null });
+  single.setRange("2026-12-05", "2026-12-12");
+  expect(single.getRange()).toEqual({ start: "2026-12-05", end: null });
+
+  const defaultRangePicker = new JDatepicker({
+    type: "fa",
+    initialDate: "2026-12-01",
+    defaultRange: true,
+  });
+  expect(defaultRangePicker.monthCreator()).toHaveLength(2);
+  defaultRangePicker.draft = { start: null, end: null, withEnd: defaultRangePicker.options.defaultRange };
+  defaultRangePicker.phase = "start";
+  defaultRangePicker.choose("2026-12-07");
+  expect(defaultRangePicker.phase).toBe("end");
+  defaultRangePicker.choose("2026-12-09");
+  expect(defaultRangePicker.draft).toEqual({ start: "2026-12-07", end: "2026-12-09", withEnd: true });
+  expect(defaultRangePicker.phase).toBe("complete");
+});

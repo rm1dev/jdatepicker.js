@@ -824,8 +824,12 @@
     let label;
     if (kind === "day")
       label = String(day);
+    else if (kind === "year")
+      label = String(year);
     else if (kind === "input")
       label = `${pad(year, 4)}/${pad(month)}/${pad(day)}`;
+    else if (kind === "dayMonth")
+      label = locale === "fa" ? `${day} ${monthName}` : `${monthName} ${day}`;
     else if (kind === "monthName")
       label = monthName;
     else if (kind === "month")
@@ -868,117 +872,28 @@
     };
   }
 
-  // src/swipe.js
-  var AXIS_THRESHOLD = 10;
-  var NAVIGATION_THRESHOLD = 48;
-  var AXIS_RATIO = 1.25;
-  function bindMonthSwipe(element, onNavigate) {
-    const viewport = element.ownerDocument.defaultView;
-    const compact = viewport.matchMedia("(max-width: 767px)");
-    const listeners = new AbortController;
-    const { signal } = listeners;
-    let gesture;
-    let suppressClick = false;
-    function resetGesture() {
-      if (!gesture)
-        return;
-      gesture.surface.classList.remove("is-dragging");
-      gesture.surface.style.removeProperty("--rmdp-drag-distance");
-      gesture = undefined;
-    }
-    element.addEventListener("pointerdown", (event) => {
-      if (!event.isPrimary || event.button !== 0)
-        return;
-      suppressClick = false;
-      resetGesture();
-      const surface = event.target.closest(".rmdp-body");
-      if (!compact.matches || !surface)
-        return;
-      gesture = {
-        id: event.pointerId,
-        x: event.clientX,
-        y: event.clientY,
-        surface,
-        dragging: false
-      };
-    }, { signal });
-    element.addEventListener("pointermove", (event) => {
-      if (gesture?.id !== event.pointerId)
-        return;
-      const dx = event.clientX - gesture.x;
-      const dy = event.clientY - gesture.y;
-      const horizontal = Math.abs(dx);
-      const vertical = Math.abs(dy);
-      if (!gesture.dragging) {
-        if (vertical >= AXIS_THRESHOLD && vertical > horizontal) {
-          resetGesture();
-          return;
-        }
-        if (horizontal < AXIS_THRESHOLD || horizontal < vertical * AXIS_RATIO)
-          return;
-        gesture.dragging = true;
-        gesture.surface.classList.add("is-dragging");
-        element.setPointerCapture(event.pointerId);
-      }
-      const distance = Math.max(-28, Math.min(28, dx * 0.26));
-      gesture.surface.style.setProperty("--rmdp-drag-distance", `${distance}px`);
-    }, { signal });
-    element.addEventListener("pointerup", (event) => {
-      if (gesture?.id !== event.pointerId)
-        return;
-      const { dragging, surface, x, y } = gesture;
-      resetGesture();
-      if (!dragging)
-        return;
-      suppressClick = true;
-      const dx = event.clientX - x;
-      const dy = event.clientY - y;
-      if (Math.abs(dx) < NAVIGATION_THRESHOLD || Math.abs(dx) < Math.abs(dy) * AXIS_RATIO)
-        return;
-      const rtl = viewport.getComputedStyle(surface).direction === "rtl";
-      onNavigate((rtl ? dx > 0 : dx < 0) ? 1 : -1);
-    }, { signal });
-    element.addEventListener("pointercancel", (event) => {
-      if (gesture?.id === event.pointerId)
-        resetGesture();
-    }, { signal });
-    element.addEventListener("lostpointercapture", (event) => {
-      if (event.target === element && gesture?.id === event.pointerId)
-        resetGesture();
-    }, { signal });
-    element.addEventListener("pointerleave", (event) => {
-      if (gesture?.id === event.pointerId && !gesture.dragging)
-        resetGesture();
-    }, { signal });
-    element.addEventListener("click", (event) => {
-      if (!suppressClick || !event.detail)
-        return;
-      suppressClick = false;
-      event.preventDefault();
-      event.stopImmediatePropagation();
-    }, { capture: true, signal });
-    compact.addEventListener("change", resetGesture, { signal });
-    return () => {
-      resetGesture();
-      listeners.abort();
-    };
-  }
-
   // src/jdatepicker.js
   var messages = {
     fa: {
       calendar: "انتخاب تاریخ‌ها",
+      calendarSingle: "انتخاب تاریخ",
+      date: "تاریخ",
       start: "رفت",
       end: "برگشت",
       unset: "انتخاب کنید",
       selectStart: "تاریخ رفت را انتخاب کنید.",
       selectEnd: "تاریخ برگشت را انتخاب کنید.",
+      selectDate: "تاریخ را انتخاب کنید.",
       complete: "بازهٔ سفر انتخاب شد.",
+      completeDate: "تاریخ انتخاب شد.",
       fa: "تقویم شمسی",
       en: "تقویم میلادی",
       previous: "ماه قبل",
       next: "ماه بعد",
+      previousMonths: "نمایش ماه‌های قبل",
+      moreMonths: "نمایش ماه‌های بیشتر",
       clear: "پاک کردن تاریخ‌ها",
+      clearDate: "پاک کردن تاریخ",
       today: "برو به امروز",
       close: "بستن تقویم",
       addEnd: "افزودن تاریخ برگشت",
@@ -987,17 +902,24 @@
     },
     en: {
       calendar: "Choose travel dates",
+      calendarSingle: "Choose a date",
+      date: "Date",
       start: "Check-in",
       end: "Check-out",
       unset: "Select date",
       selectStart: "Choose a check-in date.",
       selectEnd: "Choose a check-out date.",
+      selectDate: "Choose a date.",
       complete: "Travel dates selected.",
+      completeDate: "Date selected.",
       fa: "Jalali calendar",
       en: "Gregorian calendar",
       previous: "Previous month",
       next: "Next month",
+      previousMonths: "Show earlier months",
+      moreMonths: "Show more months",
       clear: "Clear dates",
+      clearDate: "Clear date",
       today: "Go to today",
       close: "Close calendar",
       addEnd: "Add return date",
@@ -1039,6 +961,10 @@
         language: options.language === "fa" ? "fa" : "en",
         startDay: weekdays2.includes(options.startDay) ? options.startDay : "sat",
         absolute: options.absolute ?? true,
+        twoMonths: options.twoMonths ?? true,
+        range: options.range ?? true,
+        defaultRange: options.defaultRange ?? false,
+        allowCalendarSwitch: options.allowCalendarSwitch ?? true,
         minDate: parseDateKey(options.minDate) ? options.minDate : null
       };
       this.today = dateKey(new Date);
@@ -1061,9 +987,10 @@
       if (!first || end !== null && !last || last && end < start) {
         throw new RangeError("Expected an ordered date range in YYYY-MM-DD format.");
       }
+      const resolvedEnd = this.options.range ? end : null;
       this.start = start;
-      this.end = end;
-      this.phase = end ? "complete" : "end";
+      this.end = resolvedEnd;
+      this.phase = resolvedEnd ? "complete" : this.options.range ? "end" : "start";
       this.focusKey = start;
       if (supportsCalendarDate(first, this.options.type)) {
         this.viewAnchor = first;
@@ -1111,11 +1038,17 @@
       const { signal } = this.mountEvents;
       root.addEventListener("click", (event) => this.handleClick(event), { signal });
       root.addEventListener("keydown", (event) => this.handleKey(event), { signal });
+      root.addEventListener("scroll", (event) => {
+        if (event.target?.classList?.contains("rmdp-scroll"))
+          this.handleMobileScroll(event.target);
+      }, { capture: true, passive: true, signal });
       this.viewport.addEventListener("change", () => this.resize(), { signal });
-      this.disposeSwipe = bindMonthSwipe(root, (direction) => this.navigate(direction));
       if (popup) {
         root.id = `rmdp-popup-${++nextPopupId}`;
-        window.addEventListener("resize", () => this.positionPopup(), { signal });
+        window.addEventListener("resize", () => {
+          this.positionPopup();
+          this.fitPriceFontSize();
+        }, { signal });
         window.addEventListener("scroll", (event) => {
           if (event.target === window || !root.contains(event.target))
             this.positionPopup();
@@ -1128,7 +1061,13 @@
           event.preventDefault();
           this.closePopup(true);
         }, { signal });
+      } else {
+        window.addEventListener("resize", () => this.fitPriceFontSize(), { signal });
       }
+      document.fonts?.ready?.then(() => {
+        if (this.root && (!this.popup || this.root.open))
+          this.fitPriceFontSize();
+      });
       this.syncTriggers();
       this.render();
     }
@@ -1136,7 +1075,6 @@
       if (this.popup)
         this.closePopup();
       this.mountEvents?.abort();
-      this.disposeSwipe?.();
       this.root?.remove();
       this.root = null;
       this.popup = false;
@@ -1148,24 +1086,26 @@
       const input = this.trigger.getBoundingClientRect();
       const { clientWidth, clientHeight } = document.documentElement;
       const gutter = 12;
+      const gap = 8;
       const width = this.root.offsetWidth;
       const preferred = this.root.dir === "rtl" ? input.right - width : input.left;
       const left = Math.max(gutter, Math.min(preferred, clientWidth - width - gutter));
       const content = this.root.querySelector(".rmdp-scroll");
       const height = this.root.offsetHeight - content.clientHeight + content.scrollHeight;
-      const below = clientHeight - input.bottom - gutter;
-      const above = input.top - gutter;
+      const below = clientHeight - input.bottom - gutter - gap;
+      const above = input.top - gutter - gap;
       const flip = height > below && above > below;
       const available = Math.max(0, flip ? above : below);
       this.root.style.setProperty("--rmdp-popup-left", `${left}px`);
-      this.root.style.setProperty("--rmdp-popup-top", flip ? "auto" : `${input.bottom}px`);
-      this.root.style.setProperty("--rmdp-popup-bottom", flip ? `${clientHeight - input.top}px` : "auto");
+      this.root.style.setProperty("--rmdp-popup-top", flip ? "auto" : `${input.bottom + gap}px`);
+      this.root.style.setProperty("--rmdp-popup-bottom", flip ? `${clientHeight - input.top + gap}px` : "auto");
       this.root.style.setProperty("--rmdp-popup-height", `${available}px`);
     }
     resize() {
       const open = this.popup && this.root.open;
       if (open)
         this.root.close();
+      this.resetMobileRange();
       this.render(undefined, true);
       if (open)
         this.showPopup();
@@ -1240,8 +1180,9 @@
     activateInput(input, field) {
       if (!this.root)
         return;
+      const activeField = this.options.range ? field : "start";
       if (!this.popup) {
-        this.setPhase(field);
+        this.setPhase(activeField);
         this.root.scrollIntoView({ block: "nearest" });
         return;
       }
@@ -1249,12 +1190,15 @@
         return;
       this.trigger = input;
       if (!this.draft) {
-        this.draft = { ...this.getRange(), withEnd: Boolean(this.end) };
-        const date = parseDateKey(this[field] ?? this.start);
+        this.draft = {
+          ...this.getRange(),
+          withEnd: Boolean(this.options.range && (this.end || this.options.defaultRange))
+        };
+        const date = parseDateKey(this[activeField] ?? this.start);
         if (date && supportsCalendarDate(date, this.options.type))
           this.setView(date);
       }
-      this.setPhase(field);
+      this.setPhase(activeField);
       if (!this.root.open)
         this.showPopup();
       else
@@ -1266,6 +1210,8 @@
       else
         this.root.show();
       this.positionPopup();
+      this.fitPriceFontSize();
+      this.scrollActiveMonthIntoView();
       this.syncTriggers();
     }
     closePopup(restoreFocus = false) {
@@ -1273,12 +1219,17 @@
         return;
       this.root.close();
       this.draft = null;
-      this.phase = this.end ? "complete" : this.start ? "end" : "start";
+      this.phase = this.options.range && this.end ? "complete" : this.options.range && this.start ? "end" : "start";
       this.syncTriggers();
       if (restoreFocus)
         this.trigger?.focus({ preventScroll: true });
     }
     setPhase(phase) {
+      if (!this.options.range) {
+        this.phase = "start";
+        this.render();
+        return;
+      }
       const selection = this.draft ?? this;
       if (this.draft && phase === "end")
         this.draft.withEnd = true;
@@ -1288,20 +1239,24 @@
     choose(key) {
       if (this.draft) {
         const draft = this.draft;
-        if (this.phase === "end") {
+        if (this.options.range && this.phase === "end") {
           [draft.start, draft.end] = key < draft.start ? [key, draft.start] : [draft.start, key];
+          this.phase = "complete";
         } else {
           draft.start = key;
           draft.end = null;
-          if (draft.withEnd)
-            this.phase = "end";
+          this.phase = this.options.range && draft.withEnd ? "end" : "start";
         }
         this.focusKey = key;
         this.viewAnchor = parseDateKey(key);
         this.render();
         return;
       }
-      if (this.phase !== "end" || !this.start) {
+      if (!this.options.range) {
+        this.start = key;
+        this.end = null;
+        this.phase = "start";
+      } else if (this.phase !== "end" || !this.start) {
         this.start = key;
         this.end = null;
         this.phase = "end";
@@ -1313,8 +1268,12 @@
       this.updateSelection();
     }
     updateSelection() {
-      if (this.draft)
-        this.draft = { ...this.getRange(), withEnd: Boolean(this.end) };
+      if (this.draft) {
+        this.draft = {
+          ...this.getRange(),
+          withEnd: Boolean(this.options.range && (this.end || this.options.defaultRange))
+        };
+      }
       this.render();
       this.syncInputs();
       const range = this.getRange();
@@ -1345,6 +1304,14 @@
       this.viewAnchor = date;
       this.view = monthStart(date, this.options.type);
       this.focusKey = dateKey(date);
+      if (this.mobileBase) {
+        const first = this.shiftedFrom(this.mobileBase, this.mobileStartOffset);
+        const last = this.shiftedFrom(this.mobileBase, this.mobileEndOffset);
+        const key = dateKey(this.view);
+        if (!first || !last || key < dateKey(first) || key > dateKey(last)) {
+          this.resetMobileRange();
+        }
+      }
     }
     isSelectable(key) {
       return !this.options.minDate || key >= this.options.minDate;
@@ -1352,17 +1319,148 @@
     _getDate(offset = 0) {
       return this.shiftedMonth(offset);
     }
-    monthCreator() {
-      return [0, 1].map((offset) => this.shiftedMonth(offset)).filter(Boolean).map((date) => monthData(date, this.options.type, this.options.startDay));
-    }
-    shiftedMonth(offset) {
+    shiftedFrom(base, offset) {
       try {
-        return monthStart(this.view, this.options.type, offset);
+        return monthStart(base, this.options.type, offset);
       } catch (error) {
         if (!(error instanceof RangeError))
           throw error;
         return null;
       }
+    }
+    resetMobileRange() {
+      const minMonth = this.options.minDate ? monthStart(parseDateKey(this.options.minDate), this.options.type) : null;
+      const viewKey = dateKey(this.view);
+      if (minMonth && viewKey >= dateKey(minMonth)) {
+        let monthsAhead = 0;
+        while (monthsAhead < 24) {
+          const candidate = this.shiftedFrom(minMonth, monthsAhead);
+          if (!candidate || dateKey(candidate) >= viewKey)
+            break;
+          monthsAhead += 1;
+        }
+        if (monthsAhead <= 24) {
+          this.mobileBase = minMonth;
+          this.mobileStartOffset = 0;
+          this.mobileEndOffset = Math.max(11, monthsAhead + 3);
+          return;
+        }
+      }
+      this.mobileBase = this.view;
+      this.mobileStartOffset = 0;
+      this.mobileEndOffset = 11;
+    }
+    hasEarlierMobileMonths() {
+      if (!this.mobileBase)
+        return false;
+      const prev = this.shiftedFrom(this.mobileBase, this.mobileStartOffset - 1);
+      if (!prev)
+        return false;
+      if (!this.options.minDate)
+        return true;
+      const minMonth = monthStart(parseDateKey(this.options.minDate), this.options.type);
+      return dateKey(prev) >= dateKey(minMonth);
+    }
+    hasMoreMobileMonths() {
+      return Boolean(this.mobileBase && this.shiftedFrom(this.mobileBase, this.mobileEndOffset + 1));
+    }
+    loadEarlierMobileMonths() {
+      const scroll = this.root?.querySelector(".rmdp-scroll");
+      const firstBox = this.root?.querySelector(".rmdp-box");
+      const anchorMonth = firstBox?.dataset.month;
+      const anchorOffset = firstBox?.offsetTop ?? 0;
+      const prevScroll = scroll?.scrollTop ?? 0;
+      let added = 0;
+      while (added < 6) {
+        const prev = this.shiftedFrom(this.mobileBase, this.mobileStartOffset - 1);
+        if (!prev)
+          break;
+        if (this.options.minDate) {
+          const minMonth = monthStart(parseDateKey(this.options.minDate), this.options.type);
+          if (dateKey(prev) < dateKey(minMonth))
+            break;
+        }
+        this.mobileStartOffset -= 1;
+        added += 1;
+      }
+      if (!added)
+        return;
+      this.renderInto(this.root);
+      const anchored = anchorMonth && this.root.querySelector(`.rmdp-box[data-month="${anchorMonth}"]`);
+      if (scroll && anchored) {
+        scroll.scrollTop = prevScroll + (anchored.offsetTop - anchorOffset);
+      }
+    }
+    loadMoreMobileMonths() {
+      if (!this.viewport?.matches || !this.root)
+        return;
+      const body = this.root.querySelector(".rmdp-body");
+      if (!body)
+        return;
+      const addedDates = [];
+      for (let i = 0;i < 6; i += 1) {
+        const next = this.shiftedFrom(this.mobileBase, this.mobileEndOffset + 1);
+        if (!next)
+          break;
+        this.mobileEndOffset += 1;
+        addedDates.push(next);
+      }
+      if (!addedDates.length)
+        return;
+      const gridLanguage = this.calendarLanguage;
+      const weekdaysForView = weekdayLabels(gridLanguage, this.options.startDay);
+      const months = addedDates.map((date) => monthData(date, this.options.type, this.options.startDay));
+      const fragment = document.createDocumentFragment();
+      for (const month of months) {
+        fragment.append(this.renderMonth(month, weekdaysForView, gridLanguage, this.focusKey));
+      }
+      body.append(fragment);
+      this.fitPriceFontSize();
+      const moreBtn = this.root.querySelector('[data-action="more-months"]');
+      if (moreBtn && !this.hasMoreMobileMonths())
+        moreBtn.remove();
+    }
+    handleMobileScroll(scrollEl) {
+      if (!this.viewport?.matches || this._loadingMore)
+        return;
+      if (scrollEl.scrollTop + scrollEl.clientHeight < scrollEl.scrollHeight - 260)
+        return;
+      if (!this.hasMoreMobileMonths())
+        return;
+      this._loadingMore = true;
+      try {
+        this.loadMoreMobileMonths();
+      } finally {
+        this._loadingMore = false;
+      }
+    }
+    scrollActiveMonthIntoView() {
+      if (!this.root || !this.viewport?.matches)
+        return;
+      const scroll = this.root.querySelector(".rmdp-scroll");
+      const target = this.root.querySelector(`.rmdp-box[data-month="${dateKey(this.view)}"]`);
+      if (!scroll || !target)
+        return;
+      const firstBox = this.root.querySelector(".rmdp-box");
+      scroll.scrollTop = target === firstBox ? 0 : Math.max(0, target.offsetTop - 8);
+    }
+    monthCreator() {
+      if (this.viewport?.matches) {
+        if (!this.mobileBase)
+          this.resetMobileRange();
+        const dates = [];
+        for (let offset = this.mobileStartOffset;offset <= this.mobileEndOffset; offset += 1) {
+          const date = this.shiftedFrom(this.mobileBase, offset);
+          if (date)
+            dates.push(date);
+        }
+        return dates.map((date) => monthData(date, this.options.type, this.options.startDay));
+      }
+      const offsets = this.options.twoMonths ? [0, 1] : [0];
+      return offsets.map((offset) => this.shiftedMonth(offset)).filter(Boolean).map((date) => monthData(date, this.options.type, this.options.startDay));
+    }
+    shiftedMonth(offset) {
+      return this.shiftedFrom(this.view, offset);
     }
     navigate(offset) {
       const date = this.shiftedMonth(offset);
@@ -1377,6 +1475,7 @@
         this.viewAnchor = parseDateKey(this.today);
       this.options.type = type;
       this.setView(this.viewAnchor);
+      this.resetMobileRange();
       this.syncInputs();
       this.render(undefined, true);
     }
@@ -1390,10 +1489,15 @@
         this.navigate(-1);
       else if (button.dataset.action === "next")
         this.navigate(1);
+      else if (button.dataset.action === "earlier-months")
+        this.loadEarlierMobileMonths();
+      else if (button.dataset.action === "more-months")
+        this.loadMoreMobileMonths();
       else if (button.dataset.action === "toggle")
         this.toggleCalendar();
       else if (button.dataset.action === "today") {
         this.setView(parseDateKey(this.today));
+        this.resetMobileRange();
         this.render(undefined, true);
       } else if (button.dataset.action === "close")
         this.closePopup(true);
@@ -1404,7 +1508,11 @@
           this.setRange(start, end);
       } else if (button.dataset.action === "clear") {
         if (this.draft) {
-          this.draft = { start: null, end: null, withEnd: false };
+          this.draft = {
+            start: null,
+            end: null,
+            withEnd: Boolean(this.options.range && this.options.defaultRange)
+          };
           this.setPhase("start");
         } else
           this.clear();
@@ -1428,10 +1536,11 @@
       const date = addDays(parseDateKey(key), deltas[event.key]);
       if (!supportsCalendarDate(date, this.options.type) || !this.isSelectable(dateKey(date)))
         return;
-      const first = dateKey(this.view);
-      const next = this.shiftedMonth(2);
+      const months = this.monthCreator();
+      const first = dateKey(months[0].date);
+      const afterLast = this.shiftedFrom(months.at(-1).date, 1);
       this.focusKey = dateKey(date);
-      if (this.focusKey < first || next && this.focusKey >= dateKey(next)) {
+      if (this.focusKey < first || afterLast && this.focusKey >= dateKey(afterLast)) {
         this.setView(date);
       }
       this.render(this.focusKey);
@@ -1451,6 +1560,38 @@
       this.renderInto(root);
       return root.outerHTML;
     }
+    fitPriceFontSize() {
+      if (!this.root)
+        return;
+      this.root.style.removeProperty("--rmdp-price-size");
+      const prices = [...this.root.querySelectorAll(".rmdp-price:not(.is-empty)")].filter((node) => node.getClientRects().length > 0);
+      if (!prices.length)
+        return;
+      const basePx = parseFloat(getComputedStyle(prices[0]).fontSize);
+      if (!Number.isFinite(basePx) || basePx <= 0)
+        return;
+      let minRatio = 1;
+      for (const node of prices) {
+        const available = node.parentElement.clientWidth - 4;
+        if (available > 0 && node.scrollWidth > available) {
+          minRatio = Math.min(minRatio, available / node.scrollWidth);
+        }
+      }
+      if (minRatio >= 1)
+        return;
+      let size = Math.max(6, Math.floor(basePx * minRatio * 0.96 * 10) / 10);
+      this.root.style.setProperty("--rmdp-price-size", `${size}px`);
+      for (let step = 0;step < 4 && size > 6; step += 1) {
+        const overflows = prices.some((node) => {
+          const available = node.parentElement.clientWidth - 4;
+          return available > 0 && node.scrollWidth > available;
+        });
+        if (!overflows)
+          break;
+        size = Math.max(6, Math.round((size - 0.5) * 10) / 10);
+        this.root.style.setProperty("--rmdp-price-size", `${size}px`);
+      }
+    }
     render(focusDate, resetScroll = false) {
       if (!this.root)
         return;
@@ -1459,7 +1600,11 @@
       const scrollTop = resetScroll ? 0 : this.root.querySelector(".rmdp-scroll")?.scrollTop ?? 0;
       this.renderInto(this.root);
       this.positionPopup();
-      this.root.querySelector(".rmdp-scroll").scrollTop = scrollTop;
+      this.fitPriceFontSize();
+      if (resetScroll && this.viewport?.matches)
+        this.scrollActiveMonthIntoView();
+      else
+        this.root.querySelector(".rmdp-scroll").scrollTop = scrollTop;
       if (!key && !active?.dataset.action)
         return;
       const navigated = resetScroll && this.viewport?.matches && ["previous", "next"].includes(active?.dataset.action);
@@ -1477,23 +1622,29 @@
       return this.options.type === "en" ? "en" : this.options.language;
     }
     renderInto(root) {
-      const { language, type, startDay } = this.options;
+      const { language, type, startDay, twoMonths, range, allowCalendarSwitch } = this.options;
       const labels = messages[language];
       const popup = root.matches("dialog");
       const { start, end, withEnd } = this.draft ?? this;
+      const calendarLabel = range ? labels.calendar : labels.calendarSingle;
       root.lang = language;
       root.dir = language === "fa" ? "rtl" : "ltr";
-      root.setAttribute("aria-label", labels.calendar);
+      root.classList.toggle("rmdp-single-month", !twoMonths);
+      root.classList.toggle("rmdp-single-date", !range);
+      root.setAttribute("aria-label", calendarLabel);
       const header = element("div", "rmdp-header");
       if (popup) {
         const close = control("rmdp-close", "close");
         close.setAttribute("aria-label", labels.close);
-        close.append(icon("back"), element("span", "rmdp-title", labels.calendar));
+        close.append(icon("back"), element("span", "rmdp-title", calendarLabel));
         header.append(close);
       }
-      const toggle = control("rmdp-link rmdp-chcal", "toggle");
-      toggle.append(icon("calendar"), element("span", "rmdp-toggle-label", labels[type === "fa" ? "en" : "fa"]));
-      header.append(control("rmdp-link rmdp-today", "today", labels.today), toggle);
+      header.append(control("rmdp-link rmdp-today", "today", labels.today));
+      if (allowCalendarSwitch) {
+        const toggle = control("rmdp-link rmdp-chcal", "toggle");
+        toggle.append(icon("calendar"), element("span", "rmdp-toggle-label", labels[type === "fa" ? "en" : "fa"]));
+        header.append(toggle);
+      }
       const gridLanguage = this.calendarLanguage;
       const weekdaysForView = weekdayLabels(gridLanguage, startDay);
       const mobileWeek = this.renderWeek(weekdaysForView, gridLanguage);
@@ -1521,30 +1672,47 @@
       for (const month of months) {
         body.append(this.renderMonth(month, weekdaysForView, gridLanguage, tabStop));
       }
-      scroll.append(body, nav);
+      if (this.viewport?.matches) {
+        if (this.hasEarlierMobileMonths()) {
+          scroll.append(control("rmdp-link rmdp-load-months", "earlier-months", labels.previousMonths));
+        }
+        scroll.append(body);
+        if (this.hasMoreMobileMonths()) {
+          scroll.append(control("rmdp-link rmdp-load-months", "more-months", labels.moreMonths));
+        }
+      } else {
+        scroll.append(body, nav);
+      }
       const status = root.querySelector(".rmdp-status");
-      const message = end ? labels.complete : this.phase === "end" ? labels.selectEnd : labels.selectStart;
+      const message = !range ? start ? labels.completeDate : labels.selectDate : end ? labels.complete : this.phase === "end" ? labels.selectEnd : labels.selectStart;
       if (status.textContent !== message)
         status.textContent = message;
       const footer = element("div", "rmdp-footer");
       const fields = element("div", "rmdp-itemgroup");
-      fields.append(this.renderField("start", start, labels));
-      if (!popup || withEnd)
-        fields.append(this.renderField("end", end, labels));
-      else {
-        const addEnd = control("rmdp-link rmdp-add-end", "end");
-        addEnd.append(icon("plus"), element("span", "rmdp-add-end-label", labels.addEnd));
-        addEnd.classList.toggle("rmdp-no-start", !start);
-        fields.append(addEnd);
+      fields.append(this.renderField("start", start, labels, !range ? labels.date : labels.start));
+      if (range) {
+        if (start && end) {
+          const separator = element("span", "rmdp-range-separator", "–");
+          separator.setAttribute("aria-hidden", "true");
+          fields.append(separator);
+        }
+        if (!popup || withEnd)
+          fields.append(this.renderField("end", end, labels));
+        else {
+          const addEnd = control("rmdp-link rmdp-add-end", "end");
+          addEnd.append(icon("plus"), element("span", "rmdp-add-end-label", labels.addEnd));
+          addEnd.classList.toggle("rmdp-no-start", !start);
+          fields.append(addEnd);
+        }
       }
-      const clear = control("rmdp-link rmdp-clear", "clear", labels.clear);
+      const clear = control("rmdp-link rmdp-clear", "clear", range ? labels.clear : labels.clearDate);
       clear.hidden = !start;
       const actions = element("div", "rmdp-actions");
       actions.append(clear);
       if (popup) {
         const confirm = control("rmdp-confirm", "confirm");
         confirm.append(element("span", "rmdp-confirm-desktop", labels.confirm), element("span", "rmdp-confirm-mobile", labels.confirmDate));
-        confirm.disabled = !(start && (!withEnd || end)) && !(this.start && !start);
+        confirm.disabled = !(start && (!range || !withEnd || end)) && !(this.start && !start);
         actions.append(confirm);
       }
       footer.append(fields, actions);
@@ -1554,11 +1722,15 @@
       status.before(header, mobileWeek, scroll);
       status.after(footer);
     }
-    renderField(field, key, labels) {
+    renderField(field, key, labels, labelText = labels[field]) {
       const date = parseDateKey(key);
       const button = control("rmdp-bordered", field);
       button.classList.toggle("is-active", this.phase === field);
-      button.append(element("span", "rmdp-field-label", labels[field]), element("span", "rmdp-field-value", date ? this.format(date, "input") : labels.unset));
+      if (date) {
+        button.title = this.format(date, "full");
+        button.setAttribute("aria-label", `${labelText} ${button.title}`);
+      }
+      button.append(element("span", "rmdp-field-label", labelText), element("span", "rmdp-field-value", date ? this.format(date, "dayMonth") : labels.unset));
       return button;
     }
     renderWeek(weekdaysForView, language) {
@@ -1573,21 +1745,29 @@
     renderMonth(month, weekdaysForView, language, tabStop) {
       const box = element("div", "rmdp-box");
       box.dataset.month = dateKey(month.date);
-      const title = element("h3", "rmdp-month-title", this.formatGrid(month.date, "monthName"));
+      const title = element("h3", "rmdp-month-title");
       title.title = this.formatGrid(month.date, "month");
       title.setAttribute("aria-label", title.title);
+      title.append(element("span", "rmdp-month-name", this.formatGrid(month.date, "monthName")), element("span", "rmdp-month-year", this.formatGrid(month.date, "year")));
       const days = element("div", "rmdp-days");
       for (let index = 0;index < month.leading; index += 1) {
         const blank = element("span", "rmdp-cell");
         blank.setAttribute("aria-hidden", "true");
         days.append(blank);
       }
-      for (const date of month.days)
-        days.append(this.renderDay(date, tabStop));
+      const { prices, priceColor } = this.options;
+      const dayPrices = month.days.map((date) => {
+        const key = dateKey(date);
+        return this.isSelectable(key) ? getDayPrice(prices, key, this.calendarLanguage, priceColor) : null;
+      });
+      const reservePriceSlot = dayPrices.some(Boolean);
+      month.days.forEach((date, index) => {
+        days.append(this.renderDay(date, tabStop, dayPrices[index], reservePriceSlot));
+      });
       box.append(title, this.renderWeek(weekdaysForView, language), days);
       return box;
     }
-    renderDay(date, tabStop) {
+    renderDay(date, tabStop, price, reservePriceSlot = false) {
       const key = dateKey(date);
       const selection = this.draft ?? this;
       const start = key === selection.start;
@@ -1607,13 +1787,15 @@
       if (key === this.today)
         day.setAttribute("aria-current", "date");
       day.append(element("span", "rmdp-day", this.formatGrid(date, "day")));
-      const { prices, priceColor } = this.options;
-      const price = day.disabled ? null : getDayPrice(prices, key, this.calendarLanguage, priceColor);
       if (price) {
         const label = element("span", "rmdp-price", price.text);
         if (price.color)
           label.style.setProperty("--rmdp-price-color", price.color);
         day.append(label);
+      } else if (reservePriceSlot) {
+        const spacer = element("span", "rmdp-price is-empty", " ");
+        spacer.setAttribute("aria-hidden", "true");
+        day.append(spacer);
       }
       day.setAttribute("aria-label", [this.formatGrid(date, "full"), price?.text].filter(Boolean).join("، "));
       cell.append(day);

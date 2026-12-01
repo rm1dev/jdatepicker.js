@@ -121,7 +121,9 @@ export function formatCalendarDate(date, type, language, kind = "full") {
   let label;
 
   if (kind === "day") label = String(day);
+  else if (kind === "year") label = String(year);
   else if (kind === "input") label = `${pad(year, 4)}/${pad(month)}/${pad(day)}`;
+  else if (kind === "dayMonth") label = locale === "fa" ? `${day} ${monthName}` : `${monthName} ${day}`;
   else if (kind === "monthName") label = monthName;
   else if (kind === "month") label = `${monthName} ${year}`;
   else if (locale === "fa") label = `${weekday} ${day} ${monthName} ${year}`;
