@@ -1,0 +1,40 @@
+{
+  "name": "jdatepicker.js",
+  "version": "1.0.0",
+  "description": "Introducing a powerful datepicker designed for travel and hospitality websites. This tool seamlessly integrates Gregorian and Jalali calendars, is multilingual, and highly customizable.",
+  "type": "module",
+  "main": "./src/jdatepicker.js",
+  "scripts": {
+    "build": "bun scripts/build.js",
+    "watch": "bun scripts/build.js --watch",
+    "start": "bun run build && bun scripts/serve.js",
+    "dev": "bun run start"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rm1dev/JDatepicker.js.git"
+  },
+  "keywords": [
+    "Datepicker",
+    "Jalali",
+    "Datepicker",
+    "Shamsi",
+    "Datepicker",
+    "JDatepicker.js",
+    "Persian",
+    "Datepicker",
+    "Powerfull",
+    "Datepicker",
+    "Free",
+    "Datepicker"
+  ],
+  "author": "Reza Moghaddam",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/rm1dev/JDatepicker.js/issues"
+  },
+  "homepage": "https://github.com/rm1dev/JDatepicker.js#readme",
+  "dependencies": {
+    "jdate.js": "^3.1.0"
+  }
+}

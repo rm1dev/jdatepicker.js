@@ -1,0 +1,14 @@
+{
+  "lockfileVersion": 1,
+  "workspaces": {
+    "": {
+      "name": "jdatepicker.js",
+      "dependencies": {
+        "jdate.js": "^3.1.0",
+      },
+    },
+  },
+  "packages": {
+    "jdate.js": ["jdate.js@3.1.0", "", {}, "sha512-7Drf/zZc27lnM8y1T4DDL0UM3enkwVdyhp7zt6NJGnx0uKNzaOu0/BVQ31wtov+eBhVUfJ3ZBI2FnAGfMp/Iww=="],
+  }
+}

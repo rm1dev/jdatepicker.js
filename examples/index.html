@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="fa" dir="rtl" data-bs-theme="auto">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="نمونهٔ انتخاب بازهٔ شمسی و میلادی با JDatepicker.js">
+  <meta name="theme-color" content="#212529">
+  <title>JDatepicker.js</title>
+  <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet">
+  <link href="bootstrap.min.css" rel="stylesheet">
+  <link href="../dist/jdatepicker.css" rel="stylesheet">
+  <link href="custom.css" rel="stylesheet">
+</head>
+<body>
+  <header class="p-3 text-bg-dark">
+    <div class="container demo-navigation">
+      <a href="/">
+        <img src="logo.png" alt="JDatepicker.js" height="46">
+      </a>
+      <nav class="demo-links" aria-label="پیوندهای پروژه" lang="en" dir="ltr">
+        <a href="https://rm1.ir">My Page</a>
+        <a href="https://www.instagram.com/moghaddam24/">Instagram</a>
+        <a href="https://www.linkedin.com/in/rm1ir/">LinkedIn</a>
+        <a class="btn btn-warning" href="https://github.com/rm1dev/JDatepicker.js">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="px-3 py-4 text-center">
+      <h1 class="display-5 fw-bold text-body-emphasis" lang="en" dir="ltr">JDatepicker.js</h1>
+      <p class="lead mb-0">انتخاب تاریخ رفت و برگشت در تقویم شمسی و میلادی</p>
+    </div>
+
+    <section class="demo-section" aria-labelledby="bookingTitle">
+      <h2 class="h4" id="bookingTitle">تاریخ سفر</h2>
+      <p class="demo-description">برای انتخاب تاریخ روی فیلد کلیک کنید. قیمت‌ها در نمای موبایل نمونه‌اند.</p>
+      <form class="demo-fields" id="bookingForm">
+        <label for="floatingCheckin">
+          تاریخ رفت
+          <input type="text" class="form-control" name="checkin" id="floatingCheckin" placeholder="انتخاب تاریخ رفت" readonly>
+        </label>
+        <label for="floatingCheckout">
+          تاریخ برگشت
+          <input type="text" class="form-control" name="checkout" id="floatingCheckout" placeholder="افزودن تاریخ برگشت" readonly>
+        </label>
+      </form>
+      <div id="example-1"></div>
+      <div class="demo-actions">
+        <button class="btn btn-primary" type="submit" form="bookingForm">نمایش بازهٔ انتخابی</button>
+        <output class="demo-result" id="bookingResult" role="status" for="floatingCheckin floatingCheckout"></output>
+      </div>
+    </section>
+
+    <section class="container px-4 py-4" lang="en" dir="ltr">
+      <h2 class="h4 pb-2 border-bottom">Key Features</h2>
+      <div class="row g-3">
+        <div class="col-md-4">
+          <h3 class="h5">Multilingual Interface</h3>
+          <p>Display calendar controls in Persian or English.</p>
+        </div>
+        <div class="col-md-4">
+          <h3 class="h5">Dual Calendar Support</h3>
+          <p>Switch between Gregorian and Jalali calendars.</p>
+        </div>
+        <div class="col-md-4">
+          <h3 class="h5">Mobile Navigation</h3>
+          <p>Choose dates in a full-screen calendar with vertically stacked months.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="container py-3 border-top" lang="en" dir="ltr">
+    <p class="mb-0 text-body-secondary">© 2024 Reza Moghaddam</p>
+  </footer>
+
+  <script src="../dist/jdatepicker.js"></script>
+  <script>
+    const result = document.querySelector("#bookingResult");
+    const checkin = document.querySelector("#floatingCheckin");
+    const checkout = document.querySelector("#floatingCheckout");
+
+    function localDateKey(date) {
+      const month = String(date.getMonth() + 1).padStart(2, "0");
+      const day = String(date.getDate()).padStart(2, "0");
+      return [date.getFullYear(), month, day].join("-");
+    }
+
+    const today = new Date();
+    const samplePrices = [null, 14000, { price: 11000, color: "#268640" }, 13000, 12000, 14800, null];
+    const prices = {};
+    for (let offset = 1; offset <= 62; offset += 1) {
+      const date = new Date(today.getFullYear(), today.getMonth(), today.getDate() + offset);
+      prices[localDateKey(date)] = samplePrices[(offset + Math.floor(offset / 7)) % samplePrices.length];
+    }
+    const picker = new JDatepicker({
+      type: "fa",
+      language: "fa",
+      startDay: "sat",
+      minDate: localDateKey(today),
+      prices,
+      onChange() {
+        result.textContent = "";
+      },
+    });
+    picker.bindInputs("#floatingCheckin", "#floatingCheckout").set("#example-1");
+
+    document.querySelector("#bookingForm").addEventListener("submit", (event) => {
+      event.preventDefault();
+      const { start, end } = picker.getRange();
+      result.classList.toggle("text-danger", !start);
+      if (!start) result.textContent = "تاریخ رفت را انتخاب کنید.";
+      else if (end) result.textContent = "بازهٔ سفر از " + checkin.value + " تا " + checkout.value;
+      else result.textContent = "تاریخ رفت " + checkin.value;
+    });
+  </script>
+</body>
+</html>
